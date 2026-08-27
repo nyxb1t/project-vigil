@@ -1,0 +1,31 @@
+date,day_of_week,festival_flag,festival_name,salary_disbursal_flag,public_holiday_flag,major_event_flag
+2026-09-01,Tuesday,False,,True,False,True
+2026-09-02,Wednesday,False,,True,False,False
+2026-09-03,Thursday,False,,True,False,False
+2026-09-04,Friday,False,,True,False,False
+2026-09-05,Saturday,True,Ganesh Chaturthi,True,True,False
+2026-09-06,Sunday,False,,False,True,False
+2026-09-07,Monday,False,,False,False,False
+2026-09-08,Tuesday,False,,False,False,False
+2026-09-09,Wednesday,False,,False,False,False
+2026-09-10,Thursday,False,,False,False,False
+2026-09-11,Friday,False,,False,False,False
+2026-09-12,Saturday,False,,False,False,False
+2026-09-13,Sunday,False,,False,True,False
+2026-09-14,Monday,False,,False,False,False
+2026-09-15,Tuesday,True,Onam,False,True,False
+2026-09-16,Wednesday,False,,False,False,False
+2026-09-17,Thursday,False,,False,False,False
+2026-09-18,Friday,False,,False,False,False
+2026-09-19,Saturday,False,,False,False,False
+2026-09-20,Sunday,False,,False,True,False
+2026-09-21,Monday,False,,False,False,False
+2026-09-22,Tuesday,False,,False,False,False
+2026-09-23,Wednesday,False,,False,False,False
+2026-09-24,Thursday,False,,False,False,False
+2026-09-25,Friday,True,Navratri Start,False,True,False
+2026-09-26,Saturday,False,,False,False,False
+2026-09-27,Sunday,False,,False,True,False
+2026-09-28,Monday,False,,False,False,False
+2026-09-29,Tuesday,False,,False,False,False
+2026-09-30,Wednesday,False,,False,False,False

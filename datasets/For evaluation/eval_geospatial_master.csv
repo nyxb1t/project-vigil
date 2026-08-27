@@ -1,0 +1,13 @@
+zone_id,state,district,latitude,longitude,atm_count_bucket,branch_count_bucket,population_bucket,digital_tx_density_bucket,jurisdiction_id,is_unseen_in_training
+ZONE_BBS_025,Odisha,Khordha,20.335,85.7783,1_3,5_10,1m_plus,medium,PS_SYNTH_17,False
+ZONE_BBS_036,Odisha,Cuttack,20.2918,86.0123,1_3,1_3,100k_250k,low,PS_SYNTH_02,False
+ZONE_BBS_029,Odisha,Balasore,20.3359,85.9416,5_10,3_5,50k_100k,medium,PS_SYNTH_19,False
+ZONE_KOL_022,West Bengal,North 24 Parganas,22.3508,88.2559,10_20,10_plus,1m_plus,high,PS_SYNTH_18,False
+ZONE_BBS_028,Odisha,Jajpur,20.1954,85.7874,5_10,10_plus,50k_100k,low,PS_SYNTH_12,False
+ZONE_BBS_031,Odisha,Cuttack,20.1633,85.681,3_5,3_5,500k_1m,medium,PS_SYNTH_09,False
+ZONE_BBS_026,Odisha,Cuttack,20.2149,85.8979,1_3,5_10,1m_plus,medium,PS_SYNTH_05,False
+ZONE_KOL_013,West Bengal,South 24 Parganas,22.4,88.4203,1_3,3_5,1m_plus,medium,PS_SYNTH_06,False
+ZONE_EVAL_01,West Bengal,Kolkata,22.5264,88.2921,1_3,3_5,500k_1m,very_high,PS_EVAL_22,True
+ZONE_EVAL_02,Odisha,Khordha,20.3162,85.7997,3_5,5_10,500k_1m,very_high,PS_EVAL_27,True
+ZONE_EVAL_03,West Bengal,Howrah,22.624,88.286,10_20,5_10,250k_500k,medium,PS_EVAL_21,True
+ZONE_EVAL_04,Odisha,Cuttack,20.4434,85.8481,1_3,1_3,250k_500k,medium,PS_EVAL_28,True

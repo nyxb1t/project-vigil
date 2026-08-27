@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShieldAlert, Activity, Bell, Layers, Radio, UserCheck } from 'lucide-react';
+import { ShieldAlert, Activity, Bell, Layers, Radio, UserCheck, Map } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useNotifications } from '@/context/NotificationContext';
 
@@ -18,6 +18,14 @@ export const OfficerHeader: React.FC = () => {
       icon: Layers,
       isActive: pathname.startsWith('/cases') || pathname === '/',
       badge: '5 Active',
+    },
+    {
+      name: 'GIS Heatmap',
+      href: '/heatmap',
+      icon: Map,
+      isActive: pathname.startsWith('/heatmap'),
+      badge: 'LIVE',
+      isExternalModule: true,
     },
   ];
 

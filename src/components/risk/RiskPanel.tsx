@@ -46,7 +46,7 @@ export const RiskPanel: React.FC<RiskPanelProps> = ({ caseData }) => {
       {/* 3. Prediction Confidence & Predicted District Zone */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <PredictionConfidence confidence={prediction.confidence_score} />
-        <PredictedZone district={prediction.predicted_district} />
+        <PredictedZone district={prediction.predicted_district} incidentData={caseData} />
       </div>
 
       {/* 4. Explainability Key Signals */}

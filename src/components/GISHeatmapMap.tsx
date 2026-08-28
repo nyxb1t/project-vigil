@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { CyberIncident, HeatmapGeoPoint, QRTUnit, FilterState } from '../types';
-import { Shield, AlertTriangle, Radio, Navigation, Building2, MapPin, Zap, RefreshCw, ZoomIn, ZoomOut, Layers, Target, Clock, ArrowRight } from 'lucide-react';
+import { Shield, AlertTriangle, Radio, Navigation, Building2, MapPin, Zap, RefreshCw, ZoomIn, ZoomOut, Layers, Target, Clock, ArrowRight, Sun, Moon, Map as MapIcon, Globe } from 'lucide-react';
 import { MAJOR_HOTSPOT_REGIONS } from '../data/mockData';
 
 interface GISHeatmapMapProps {
@@ -30,9 +30,10 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
+  const baseTileLayerRef = useRef<L.TileLayer | null>(null);
   const geofenceCircleRef = useRef<L.Circle | null>(null);
 
-  const [activeTileLayer, setActiveTileLayer] = useState<'dark' | 'osm' | 'light'>('dark');
+  const [activeTileLayer, setActiveTileLayer] = useState<'dark' | 'osm' | 'light' | 'satellite'>('dark');
   const [geofenceRadiusKm, setGeofenceRadiusKm] = useState<number>(3);
   const [activeGeofenceCenter, setActiveGeofenceCenter] = useState<[number, number] | null>(null);
   const [geofenceAlertSent, setGeofenceAlertSent] = useState<boolean>(false);
@@ -51,6 +52,16 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
 
       L.control.zoom({ position: 'bottomright' }).addTo(map);
 
+      // Initial dark tile layer
+      const initialLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', {
+        attribution: '&copy; CARTO &copy; OpenStreetMap',
+        maxZoom: 19,
+        subdomains: 'abcd',
+        crossOrigin: true,
+      });
+      initialLayer.addTo(map);
+      baseTileLayerRef.current = initialLayer;
+
       mapInstanceRef.current = map;
       layerGroupRef.current = L.layerGroup().addTo(map);
 
@@ -59,40 +70,68 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
         setActiveGeofenceCenter([e.latlng.lat, e.latlng.lng]);
         setGeofenceAlertSent(false);
       });
+
+      // Invalidate size after initial layout render
+      setTimeout(() => {
+        map.invalidateSize();
+      }, 250);
     }
 
     return () => {
-      // Map cleanup on unmount handled gracefully
+      // Map cleanup
     };
   }, []);
 
-  // Update Tile Layer
+  // Update Tile Layer cleanly when switching modes
   useEffect(() => {
     if (!mapInstanceRef.current) return;
 
-    // Remove existing tile layers
-    mapInstanceRef.current.eachLayer((layer) => {
-      if (layer instanceof L.TileLayer) {
-        mapInstanceRef.current?.removeLayer(layer);
-      }
-    });
-
-    let url = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-    let attribution = '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://openstreetmap.org">OSM</a>';
-
-    if (activeTileLayer === 'osm') {
-      url = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-      attribution = '&copy; OpenStreetMap contributors';
-    } else if (activeTileLayer === 'light') {
-      url = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-      attribution = '&copy; CARTO &copy; OSM';
+    // Remove previous base tile layer
+    if (baseTileLayerRef.current && mapInstanceRef.current.hasLayer(baseTileLayerRef.current)) {
+      mapInstanceRef.current.removeLayer(baseTileLayerRef.current);
     }
 
-    L.tileLayer(url, {
+    let url = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
+    let attribution = '&copy; CARTO &copy; OpenStreetMap';
+    let subdomains: string | string[] = 'abcd';
+    let maxZoom = 19;
+
+    if (activeTileLayer === 'osm') {
+      // Standard reliable OSM with a,b,c subdomains
+      url = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+      attribution = '&copy; OpenStreetMap contributors';
+      subdomains = ['a', 'b', 'c'];
+      maxZoom = 19;
+    } else if (activeTileLayer === 'light') {
+      // Carto Light tiles
+      url = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
+      attribution = '&copy; CARTO &copy; OpenStreetMap';
+      subdomains = 'abcd';
+      maxZoom = 19;
+    } else if (activeTileLayer === 'satellite') {
+      // ESRI World Imagery
+      url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+      attribution = '&copy; Esri, Maxar, Earthstar Geographics';
+      subdomains = 'abcd';
+      maxZoom = 18;
+    }
+
+    const newTileLayer = L.tileLayer(url, {
       attribution,
-      maxZoom: 19,
-      subdomains: 'abcd',
-    }).addTo(mapInstanceRef.current);
+      maxZoom,
+      subdomains,
+      crossOrigin: true,
+    });
+
+    newTileLayer.addTo(mapInstanceRef.current);
+    baseTileLayerRef.current = newTileLayer;
+
+    // Bring data layers to front
+    if (layerGroupRef.current) {
+      layerGroupRef.current.eachLayer((l: any) => {
+        if (l.bringToFront) l.bringToFront();
+      });
+    }
   }, [activeTileLayer]);
 
   // Jump to selected region
@@ -138,46 +177,99 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
         });
 
         heatCircle.bindTooltip(`
-          <div class="text-xs p-1">
-            <div class="font-bold text-slate-100 flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full" style="background-color: ${color}"></span>
-              ${point.district}
-            </div>
-            <div class="text-slate-300 text-[11px] mt-0.5">${point.state}</div>
-            <div class="mt-1 flex justify-between gap-3 text-[10px] text-slate-400">
-              <span>Incidents: <b class="text-slate-200">${point.incidentCount}</b></span>
-              <span>Defrauded: <b class="text-amber-400">₹${point.totalDefraudedCr} Cr</b></span>
-            </div>
+          <div class="font-mono text-xs p-1">
+            <div class="font-bold text-slate-100">${point.district}, ${point.state}</div>
+            <div class="text-slate-300 mt-1">Risk Density: ${(point.intensity * 100).toFixed(0)}% (${point.riskLevel})</div>
+            <div class="text-[10px] text-slate-400">ATM Density: ${point.atmCountBucket} | Digital Tx: ${point.digitalTxDensityBucket}</div>
           </div>
-        `, { sticky: true, className: 'leaflet-custom-tooltip' });
+        `, { sticky: true, className: 'leaflet-popup-content-wrapper' });
 
         layerGroupRef.current?.addLayer(heatCircle);
       });
     }
 
-    // 2. Render Incident Markers & Predicted ATM Hotspots
-    incidents.forEach((incident) => {
-      const isCritical = incident.riskSeverity === 'CRITICAL';
-      const isHigh = incident.riskSeverity === 'HIGH';
-      const isSelected = selectedIncident?.id === incident.id;
+    // 2. Render Bank Branches
+    if (filters.layerToggles.bankBranches) {
+      incidents.forEach((inc) => {
+        const branchIconHtml = `
+          <div class="w-6 h-6 rounded-md bg-indigo-950 border border-indigo-400/60 flex items-center justify-center text-indigo-300 shadow-md">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+        `;
+        const branchIcon = L.divIcon({
+          html: branchIconHtml,
+          className: 'custom-bank-marker',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+        });
 
-      // Filter check
-      if (filters.selectedCrimeCategory !== 'ALL' && incident.crimeCategory !== filters.selectedCrimeCategory) return;
-      if (filters.selectedSeverity !== 'ALL' && incident.riskSeverity !== filters.selectedSeverity) return;
-      if (incident.amountDefrauded < filters.minAmount) return;
+        const branchMarker = L.marker(
+          [inc.predictedTargetLocation.lat - 0.015, inc.predictedTargetLocation.lng + 0.012],
+          { icon: branchIcon }
+        );
 
-      // ATM Predicted Cashout Icon
-      if (filters.layerToggles.atmHotspots) {
-        const atmIconHtml = `
-          <div class="relative flex items-center justify-center cursor-pointer group">
-            <div class="absolute w-8 h-8 rounded-full ${isCritical ? 'bg-red-500/30 animate-radar' : 'bg-amber-500/30'}"></div>
-            <div class="w-6 h-6 rounded-full flex items-center justify-center shadow-lg transition-transform transform group-hover:scale-125 ${
-              isSelected ? 'ring-4 ring-cyan-400 scale-125' : ''
-            } ${isCritical ? 'bg-red-600 text-white' : isHigh ? 'bg-amber-500 text-slate-950' : 'bg-cyan-600 text-white'}">
-              <span class="text-[10px] font-extrabold">₹</span>
+        branchMarker.bindPopup(`
+          <div class="text-xs p-1 text-slate-200">
+            <div class="font-bold text-indigo-400">${inc.beneficiaryMule.bank} - Nodal Branch</div>
+            <div class="text-[11px] text-slate-300 mt-1">IFSC: <span class="font-mono">${inc.beneficiaryMule.ifsc}</span></div>
+            <div class="text-[10px] text-slate-400">Account: ${inc.beneficiaryMule.accountNumber}</div>
+            <div class="mt-2 text-[10px] bg-slate-900 p-1.5 rounded border border-slate-800 text-slate-300">
+              ⚡ 1930 Nodal Liaison Desk Active
             </div>
-            <div class="absolute -top-5 px-1.5 py-0.5 rounded bg-slate-900/90 border border-slate-700 text-[9px] font-mono text-cyan-300 whitespace-nowrap shadow pointer-events-none">
-              ${incident.predictedAtmCluster.estimatedMinutesToWithdrawal}m cashout
+          </div>
+        `);
+
+        layerGroupRef.current?.addLayer(branchMarker);
+      });
+    }
+
+    // 3. Render Incidents, Fund Vector Paths, and Predicted ATMs
+    incidents.forEach((incident) => {
+      const isSelected = selectedIncident?.id === incident.id;
+      const isCritical = incident.riskSeverity === 'CRITICAL';
+      const isFrozen = incident.status === 'FROZEN';
+
+      // (A) Victim Origin Marker
+      if (filters.layerToggles.activeIncidents) {
+        const victimIconHtml = `
+          <div class="w-6 h-6 rounded-full bg-blue-600/90 border border-blue-200 flex items-center justify-center text-white shadow-lg text-[10px] font-bold">
+            V
+          </div>
+        `;
+        const victimIcon = L.divIcon({
+          html: victimIconHtml,
+          className: 'custom-victim-marker',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+        });
+
+        const victimMarker = L.marker([incident.victim.lat, incident.victim.lng], { icon: victimIcon });
+        victimMarker.bindPopup(`
+          <div class="text-xs p-1 text-slate-200">
+            <div class="font-bold text-blue-400 flex items-center justify-between">
+              <span>Victim Origin Point</span>
+              <span class="text-[9px] bg-blue-950 px-1.5 py-0.5 rounded text-blue-300">${incident.victim.city}</span>
+            </div>
+            <div class="text-[11px] text-slate-300 mt-1">Defrauded: ₹${incident.amountDefrauded.toLocaleString('en-IN')}</div>
+            <div class="text-[10px] text-slate-400">Bank: ${incident.victim.bank} (A/C: ${incident.victim.accountNumber})</div>
+            <div class="text-[10px] text-slate-400">Category: ${incident.crimeCategory}</div>
+          </div>
+        `);
+        layerGroupRef.current?.addLayer(victimMarker);
+      }
+
+      // (B) Predicted Cash-Out ATM Hotspot Cluster Marker
+      if (filters.layerToggles.atmHotspots) {
+        const atmBgColor = isFrozen ? 'bg-emerald-600' : isCritical ? 'bg-red-600' : 'bg-amber-600';
+        const atmPulse = !isFrozen ? (isCritical ? 'animate-ping' : 'animate-pulse') : '';
+
+        const atmIconHtml = `
+          <div class="relative flex items-center justify-center">
+            ${!isFrozen ? `<span class="absolute w-8 h-8 rounded-full ${atmBgColor} opacity-75 ${atmPulse}"></span>` : ''}
+            <div class="relative w-7 h-7 rounded-full ${atmBgColor} border-2 ${isSelected ? 'border-cyan-300 scale-125' : 'border-white'} flex items-center justify-center text-white font-bold text-xs shadow-2xl transition-transform">
+              ${isFrozen ? '✓' : '₹'}
             </div>
           </div>
         `;
@@ -185,8 +277,8 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
         const atmIcon = L.divIcon({
           html: atmIconHtml,
           className: 'custom-atm-marker',
-          iconSize: [24, 24],
-          iconAnchor: [12, 12],
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
         });
 
         const atmMarker = L.marker(
@@ -194,127 +286,55 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
           { icon: atmIcon }
         );
 
-        // Interactive popup content
-        const popupContent = document.createElement('div');
-        popupContent.className = 'text-xs text-slate-200 min-w-[260px] p-1';
-        popupContent.innerHTML = `
-          <div class="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-700">
-            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
-              incident.riskSeverity === 'CRITICAL' ? 'bg-red-950 text-red-400 border border-red-800' : 'bg-amber-950 text-amber-400 border border-amber-800'
-            }">
-              ${incident.riskSeverity} RISK
-            </span>
-            <span class="font-mono text-[11px] text-cyan-400 font-bold">${incident.id}</span>
-          </div>
-          
-          <div class="font-bold text-slate-100 text-sm mb-1">${incident.crimeCategory}</div>
-          
-          <div class="bg-slate-900/80 rounded p-2 border border-slate-800 mb-2 space-y-1">
-            <div class="flex justify-between text-[11px]">
-              <span class="text-slate-400">Victim Origin:</span>
-              <span class="font-medium text-slate-200">${incident.victim.city}, ${incident.victim.state}</span>
-            </div>
-            <div class="flex justify-between text-[11px]">
-              <span class="text-slate-400">Total Defrauded:</span>
-              <span class="font-bold text-red-400 font-mono">₹${incident.amountDefrauded.toLocaleString('en-IN')}</span>
-            </div>
-            <div class="flex justify-between text-[11px]">
-              <span class="text-slate-400">Predicted Cashout ATM:</span>
-              <span class="text-amber-300 font-medium text-right truncate max-w-[150px]">${incident.predictedAtmCluster.name}</span>
-            </div>
-            <div class="flex justify-between text-[11px]">
-              <span class="text-slate-400">Estimated Withdrawal:</span>
-              <span class="font-mono font-bold text-emerald-400">in ${incident.predictedAtmCluster.estimatedMinutesToWithdrawal} mins</span>
-            </div>
-            <div class="flex justify-between text-[11px]">
-              <span class="text-slate-400">Mule Status:</span>
-              <span class="font-medium ${incident.beneficiaryMule.status === 'ACTIVE' ? 'text-red-400' : 'text-emerald-400'}">
-                ${incident.beneficiaryMule.status}
-              </span>
-            </div>
-          </div>
-          
-          <div class="grid grid-cols-2 gap-1.5 mt-2">
-            <button id="btn-freeze-${incident.id}" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 px-2 rounded text-[11px] flex items-center justify-center gap-1 transition shadow">
-              ⚡ 1930 Freeze
-            </button>
-            <button id="btn-dispatch-${incident.id}" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-1.5 px-2 rounded text-[11px] flex items-center justify-center gap-1 transition shadow">
-              🚔 Dispatch QRT
-            </button>
-          </div>
-          <button id="btn-ai-${incident.id}" class="w-full mt-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-800/60 font-semibold py-1 px-2 rounded text-[10px] flex items-center justify-center gap-1">
-            ✨ AI Syndicate Profile & Legal Dossier
-          </button>
-        `;
-
-        atmMarker.bindPopup(popupContent);
-
-        atmMarker.on('popupopen', () => {
-          onSelectIncident(incident);
-          const freezeBtn = document.getElementById(`btn-freeze-${incident.id}`);
-          const dispatchBtn = document.getElementById(`btn-dispatch-${incident.id}`);
-          const aiBtn = document.getElementById(`btn-ai-${incident.id}`);
-
-          if (freezeBtn) freezeBtn.onclick = () => onFreezeAccount(incident);
-          if (dispatchBtn) dispatchBtn.onclick = () => onDispatchQRT(incident, qrtUnits[0]);
-          if (aiBtn) aiBtn.onclick = () => onAnalyzeAI(incident);
-        });
-
         atmMarker.on('click', () => {
           onSelectIncident(incident);
         });
 
+        atmMarker.bindTooltip(`
+          <div class="font-mono text-xs p-1">
+            <div class="font-bold text-slate-100">${incident.predictedAtmCluster.name}</div>
+            <div class="text-amber-400 mt-1 font-bold">Predicted Cashout: ${incident.predictedAtmCluster.estimatedMinutesToWithdrawal} min left</div>
+            <div class="text-slate-300">Target Defrauded: ₹${incident.amountDefrauded.toLocaleString('en-IN')}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">District: ${incident.predictedTargetLocation.district} (${incident.predictedTargetLocation.state})</div>
+          </div>
+        `, { sticky: true, className: 'leaflet-popup-content-wrapper' });
+
         layerGroupRef.current?.addLayer(atmMarker);
       }
 
-      // 3. Directional Fund Flow Vectors (Polyline Arc from Victim -> Target Cashout Hub)
+      // (C) Animated Fund Flow Siphoning Path (Polyline)
       if (filters.layerToggles.fundVectors) {
+        const polylineColor = isFrozen ? '#10b981' : isCritical ? '#ef4444' : '#38bdf8';
         const polyline = L.polyline(
           [
             [incident.victim.lat, incident.victim.lng],
             [incident.predictedTargetLocation.lat, incident.predictedTargetLocation.lng],
           ],
           {
-            color: isCritical ? '#ef4444' : '#38bdf8',
-            weight: isSelected ? 3 : 1.8,
-            opacity: isSelected ? 0.9 : 0.6,
-            dashArray: '6, 8',
+            color: polylineColor,
+            weight: isSelected ? 3.5 : 2,
+            opacity: 0.85,
+            className: isFrozen ? '' : isCritical ? 'leaflet-flow-path-exit' : 'leaflet-flow-path',
           }
         );
 
-        polyline.bindTooltip(`
-          <div class="text-[10px] text-slate-200">
-            <span class="text-slate-400">Flow Vector:</span> <b>${incident.victim.city}</b> ➔ <b>${incident.predictedTargetLocation.city}</b>
-            <div class="text-red-400 font-mono">₹${incident.amountDefrauded.toLocaleString('en-IN')}</div>
-          </div>
-        `, { sticky: true });
-
-        layerGroupRef.current?.addLayer(polyline);
-
-        // Add victim origin marker
-        const victimCircle = L.circleMarker([incident.victim.lat, incident.victim.lng], {
-          radius: 5,
-          color: '#38bdf8',
-          fillColor: '#0284c7',
-          fillOpacity: 0.8,
-          weight: 1.5,
+        polyline.on('click', () => {
+          onSelectIncident(incident);
         });
 
-        victimCircle.bindTooltip(`Victim: ${incident.victim.name} (${incident.victim.city})`);
-        layerGroupRef.current?.addLayer(victimCircle);
+        layerGroupRef.current?.addLayer(polyline);
       }
     });
 
-    // 4. Render QRT Units
+    // 4. Render Active Quick Response Teams (QRT Patrol Vehicles)
     if (filters.layerToggles.qrtUnits) {
       qrtUnits.forEach((qrt) => {
+        const qrtBgColor = qrt.status === 'PATROLLING' ? 'bg-blue-600' : qrt.status === 'DISPATCHED' ? 'bg-amber-600' : 'bg-slate-600';
         const qrtIconHtml = `
-          <div class="relative flex items-center justify-center cursor-pointer group">
-            <div class="w-6 h-6 rounded-md bg-blue-700 border border-blue-400 text-white flex items-center justify-center shadow-lg text-[10px] font-bold">
+          <div class="relative flex items-center justify-center">
+            ${qrt.status === 'DISPATCHED' ? '<span class="absolute w-8 h-8 rounded-full bg-amber-500 opacity-60 animate-ping"></span>' : ''}
+            <div class="w-6 h-6 rounded bg-slate-950 border border-cyan-400/80 flex items-center justify-center text-white shadow-lg text-[10px]">
               🚔
-            </div>
-            <div class="absolute -bottom-4 px-1 rounded bg-slate-900 text-[8px] text-blue-300 font-mono whitespace-nowrap border border-slate-700">
-              ${qrt.callSign}
             </div>
           </div>
         `;
@@ -383,7 +403,7 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
       {/* Top Map Action Bar */}
       <div className="absolute top-3 left-3 right-3 z-[400] pointer-events-none flex flex-wrap items-center justify-between gap-2">
         {/* Hotspot Quick Jumper Pill Bar */}
-        <div className="pointer-events-auto flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-md p-1.5 rounded-lg border border-slate-700/80 shadow-xl overflow-x-auto max-w-full">
+        <div className="pointer-events-auto flex items-center gap-1.5 bg-slate-900/95 backdrop-blur-md p-1.5 rounded-lg border border-slate-700/80 shadow-xl overflow-x-auto max-w-full">
           <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1 pl-1.5 pr-1 whitespace-nowrap">
             <Target className="w-3.5 h-3.5 text-cyan-400" /> Hotspot Focus:
           </span>
@@ -405,30 +425,54 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
         {/* Tile & Layer Controls */}
         <div className="pointer-events-auto flex items-center gap-2">
           {/* Base Layer Switcher */}
-          <div className="flex items-center bg-slate-900/90 backdrop-blur-md p-1 rounded-lg border border-slate-700/80 shadow-xl">
+          <div className="flex items-center bg-slate-900/95 backdrop-blur-md p-1 rounded-lg border border-slate-700/80 shadow-xl gap-1">
             <button
               onClick={() => setActiveTileLayer('dark')}
-              className={`px-2 py-1 rounded text-xs font-semibold ${
-                activeTileLayer === 'dark' ? 'bg-slate-800 text-cyan-300' : 'text-slate-400 hover:text-slate-200'
+              className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                activeTileLayer === 'dark'
+                  ? 'bg-cyan-600 text-white shadow-sm shadow-cyan-900/50'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
               }`}
+              title="Dark High-Contrast Tactical View"
             >
-              Tactical Dark
+              <Moon className="w-3.5 h-3.5" />
+              <span>Dark</span>
             </button>
             <button
               onClick={() => setActiveTileLayer('osm')}
-              className={`px-2 py-1 rounded text-xs font-semibold ${
-                activeTileLayer === 'osm' ? 'bg-slate-800 text-cyan-300' : 'text-slate-400 hover:text-slate-200'
+              className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                activeTileLayer === 'osm'
+                  ? 'bg-cyan-600 text-white shadow-sm shadow-cyan-900/50'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
               }`}
+              title="OpenStreetMap Standard Street View"
             >
-              Street OSM
+              <MapIcon className="w-3.5 h-3.5" />
+              <span>Street OSM</span>
             </button>
             <button
               onClick={() => setActiveTileLayer('light')}
-              className={`px-2 py-1 rounded text-xs font-semibold ${
-                activeTileLayer === 'light' ? 'bg-slate-800 text-cyan-300' : 'text-slate-400 hover:text-slate-200'
+              className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                activeTileLayer === 'light'
+                  ? 'bg-cyan-600 text-white shadow-sm shadow-cyan-900/50'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
               }`}
+              title="Carto Light Street View"
             >
-              Light
+              <Sun className="w-3.5 h-3.5" />
+              <span>Light</span>
+            </button>
+            <button
+              onClick={() => setActiveTileLayer('satellite')}
+              className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                activeTileLayer === 'satellite'
+                  ? 'bg-cyan-600 text-white shadow-sm shadow-cyan-900/50'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+              }`}
+              title="Satellite Imagery View"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>Satellite</span>
             </button>
           </div>
         </div>

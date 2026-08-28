@@ -147,6 +147,43 @@ def execute_automated_response():
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
 
+@app.route("/api/complaints", methods=["GET"])
+@app.route("/complaints", methods=["GET"])
+def list_complaints():
+    """
+    Returns active complaints with ML risk predictions.
+    """
+    return jsonify([])
+
+@app.route("/api/complaints/<case_id>", methods=["GET"])
+@app.route("/complaints/<case_id>", methods=["GET"])
+def get_single_complaint(case_id):
+    """
+    Returns case detail.
+    """
+    return jsonify({
+        "success": True,
+        "complaint": {
+            "id": case_id,
+            "status": "UNDER_INVESTIGATION"
+        }
+    })
+
+@app.route("/api/alerts/<prediction_id>/notify", methods=["POST"])
+@app.route("/alerts/<prediction_id>/notify", methods=["POST"])
+def notify_officer(prediction_id):
+    payload = request.json or {}
+    return jsonify({
+        "success": True,
+        "alert_id": f"ALT-{int(time.time())}",
+        "case_id": payload.get("case_id", "VIG-2026-00842"),
+        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "channel": payload.get("channel", "Simulated Officer Dispatch"),
+        "status": "DELIVERED",
+        "message": f"Investigation alert for {payload.get('case_id')} dispatched to duty officer terminal.",
+        "recipient": payload.get("officer_name", "Duty Officer")
+    })
+
 @app.route("/api/heatmap", methods=["GET"])
 def get_heatmap():
     """

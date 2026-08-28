@@ -1,0 +1,60 @@
+{
+  "model_type": "XGBoost Classifier",
+  "feature_columns": [
+    "fan_in_count",
+    "fan_out_count",
+    "max_hop_depth",
+    "tx_count",
+    "total_chain_amount_inr",
+    "avg_hop_amount_inr",
+    "interbank_hop_count",
+    "amount_inr",
+    "dest_account_age",
+    "is_known_mule",
+    "dormancy_spike_score",
+    "cat_credit_debit_card_fraud",
+    "cat_digital_payment_fraud",
+    "cat_identity_theft",
+    "cat_internet_banking_fraud",
+    "cat_investment_fraud",
+    "cat_phishing"
+  ],
+  "operational_threshold": 0.42,
+  "metrics": {
+    "precision": 0.4751131221719457,
+    "recall": 0.6268656716417911,
+    "f1_score": 0.5405405405405406,
+    "roc_auc": 0.5853443625247258,
+    "pr_auc": 0.6149306571224298,
+    "confusion_matrix": {
+      "true_negatives": 183,
+      "false_positives": 232,
+      "false_negatives": 125,
+      "true_positives": 210
+    }
+  },
+  "feature_importances": {
+    "fan_in_count": 0.0,
+    "fan_out_count": 0.0,
+    "max_hop_depth": 0.0,
+    "tx_count": 0.010004838928580284,
+    "total_chain_amount_inr": 0.015928685665130615,
+    "avg_hop_amount_inr": 0.016504239290952682,
+    "interbank_hop_count": 0.0,
+    "amount_inr": 0.016741961240768433,
+    "dest_account_age": 0.0,
+    "is_known_mule": 0.40105798840522766,
+    "dormancy_spike_score": 0.46445396542549133,
+    "cat_credit_debit_card_fraud": 0.013184595853090286,
+    "cat_digital_payment_fraud": 0.01245752815157175,
+    "cat_identity_theft": 0.01289023831486702,
+    "cat_internet_banking_fraud": 0.013489062897861004,
+    "cat_investment_fraud": 0.012319020926952362,
+    "cat_phishing": 0.010967846028506756
+  },
+  "risk_tier_thresholds": {
+    "HIGH": 0.72,
+    "MEDIUM": 0.4,
+    "LOW": 0.0
+  }
+}

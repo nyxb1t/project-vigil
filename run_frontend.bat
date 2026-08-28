@@ -1,7 +1,7 @@
 @echo off
-title VIGIL Command Dashboard Frontend
+title VIGIL Frontend Dashboard
 echo ======================================================================
-echo   Starting VIGIL Command Dashboard Frontend (Vite)
+echo   Starting VIGIL Frontend Dashboard (Vite on Port 5173)
 echo ======================================================================
 cd /d "%~dp0frontend"
 call npm.cmd run dev

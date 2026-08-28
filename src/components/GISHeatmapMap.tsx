@@ -180,7 +180,7 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
           <div class="font-mono text-xs p-1">
             <div class="font-bold text-slate-100">${point.district}, ${point.state}</div>
             <div class="text-slate-300 mt-1">Risk Density: ${(point.intensity * 100).toFixed(0)}% (${point.riskLevel})</div>
-            <div class="text-[10px] text-slate-400">ATM Density: ${point.atmCountBucket} | Digital Tx: ${point.digitalTxDensityBucket}</div>
+            <div class="text-[10px] text-slate-400">Incidents: ${point.incidentCount} | Total Volume: ₹${point.totalDefraudedCr} Cr</div>
           </div>
         `, { sticky: true, className: 'leaflet-popup-content-wrapper' });
 
@@ -253,7 +253,7 @@ export const GISHeatmapMap: React.FC<GISHeatmapMapProps> = ({
               <span class="text-[9px] bg-blue-950 px-1.5 py-0.5 rounded text-blue-300">${incident.victim.city}</span>
             </div>
             <div class="text-[11px] text-slate-300 mt-1">Defrauded: ₹${incident.amountDefrauded.toLocaleString('en-IN')}</div>
-            <div class="text-[10px] text-slate-400">Bank: ${incident.victim.bank} (A/C: ${incident.victim.accountNumber})</div>
+            <div class="text-[10px] text-slate-400">Bank: ${incident.victim.bank} (Verified Account)</div>
             <div class="text-[10px] text-slate-400">Category: ${incident.crimeCategory}</div>
           </div>
         `);

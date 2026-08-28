@@ -1,0 +1,68 @@
+{
+  "model_type": "Spatial District Destination XGBoost + Cashout Window Regressor",
+  "district_accuracy": 0.21505376344086022,
+  "top3_district_accuracy": 0.46236559139784944,
+  "time_mae_minutes": 27.3,
+  "district_coordinates": {
+    "Balasore": {
+      "district": "Balasore",
+      "state": "Odisha",
+      "latitude": 20.3359,
+      "longitude": 85.9416
+    },
+    "Cuttack": {
+      "district": "Cuttack",
+      "state": "Odisha",
+      "latitude": 20.2149,
+      "longitude": 85.8979
+    },
+    "Hooghly": {
+      "district": "Hooghly",
+      "state": "West Bengal",
+      "latitude": 22.5022,
+      "longitude": 88.4453
+    },
+    "Howrah": {
+      "district": "Howrah",
+      "state": "West Bengal",
+      "latitude": 22.6698,
+      "longitude": 88.5924
+    },
+    "Jajpur": {
+      "district": "Jajpur",
+      "state": "Odisha",
+      "latitude": 20.1954,
+      "longitude": 85.7874
+    },
+    "Khordha": {
+      "district": "Khordha",
+      "state": "Odisha",
+      "latitude": 20.335,
+      "longitude": 85.7783
+    },
+    "Kolkata": {
+      "district": "Kolkata",
+      "state": "West Bengal",
+      "latitude": 22.6471,
+      "longitude": 88.3432
+    },
+    "North 24 Parganas": {
+      "district": "North 24 Parganas",
+      "state": "West Bengal",
+      "latitude": 22.5375,
+      "longitude": 88.3288
+    },
+    "Puri": {
+      "district": "Puri",
+      "state": "Odisha",
+      "latitude": 20.4198,
+      "longitude": 85.9363
+    },
+    "South 24 Parganas": {
+      "district": "South 24 Parganas",
+      "state": "West Bengal",
+      "latitude": 22.8095,
+      "longitude": 88.479
+    }
+  }
+}

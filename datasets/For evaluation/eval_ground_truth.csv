@@ -1,0 +1,221 @@
+case_id,is_fraud_case,mule_account_hashes,num_mules,gang_cluster_ids,actual_cashout_zone_id,actual_cashout_horizon_hours,actual_withdrawal_amount_inr,actual_withdrawal_outcome,crime_category,crime_subcategory,amount_inr,victim_district,incident_ts
+EVAL_CASE_000001,True,eval_acct_7ac77977|eval_acct_4d7af961,2,19|15,ZONE_BBS_031,0.77,32664.05,successful,digital_payment_fraud,fake_UPI_app,40033.39,Cuttack,2026-09-11T13:26:29Z
+EVAL_CASE_000002,True,eval_acct_dcb903ef,1,16,ZONE_KOL_013,0.35,10665.14,blocked,investment_fraud,fake_investment_app,11933.73,Howrah,2026-09-11T13:42:24Z
+EVAL_CASE_000003,True,eval_acct_b6c49db6|eval_acct_4d7af961|eval_acct_f273c50d,3,18|15|20,ZONE_KOL_013,1.37,5244.76,blocked,credit_debit_card_fraud,card_cloning,16379.8,Jajpur,2026-09-13T06:44:33Z
+EVAL_CASE_000004,True,eval_acct_5d762473,1,17,ZONE_BBS_031,0.78,6936.77,successful,identity_theft,synthetic_identity,8174.54,Howrah,2026-09-29T12:50:59Z
+EVAL_CASE_000005,True,eval_acct_fbab7203,1,13,ZONE_EVAL_02,0.67,1218.45,blocked,digital_payment_fraud,UPI_request_scam,1339.65,Balasore,2026-09-16T10:54:00Z
+EVAL_CASE_000006,True,eval_acct_7ac77977|eval_acct_3b297505|eval_acct_6f1200a6,3,19|17|13,ZONE_BBS_031,1.2,18303.81,partial,internet_banking_fraud,fake_login_page,58730.41,Howrah,2026-09-06T02:35:03Z
+EVAL_CASE_000007,True,eval_acct_8e404f13,1,15,ZONE_EVAL_04,1.35,27688.27,successful,identity_theft,account_takeover,33788.44,North 24 Parganas,2026-09-29T06:38:03Z
+EVAL_CASE_000008,True,eval_acct_b6c49db6|eval_acct_fe7307ca|eval_acct_956194d9,3,18|19|20,ZONE_EVAL_04,0.2,6240.34,successful,digital_payment_fraud,UPI_request_scam,24063.27,Jajpur,2026-09-18T09:58:00Z
+EVAL_CASE_000009,True,eval_acct_7ac77977|eval_acct_516f6be6|eval_acct_41f8ceb4,3,19|16|19,ZONE_EVAL_04,0.87,30120.39,partial,digital_payment_fraud,UPI_collect_scam,42754.85,Howrah,2026-09-24T09:29:40Z
+EVAL_CASE_000010,True,eval_acct_967d0550|eval_acct_a9d1286e,2,13|15,ZONE_KOL_013,2.52,2923.72,partial,digital_payment_fraud,deepfake_voice_UPI,3570.47,Cuttack,2026-09-19T03:02:15Z
+EVAL_CASE_000011,True,eval_acct_86b79a15,1,16,ZONE_EVAL_01,1.88,409142.6,successful,phishing,phishing_social_media,233174.6,North 24 Parganas,2026-09-01T22:19:50Z
+EVAL_CASE_000012,True,eval_acct_7ac77977|eval_acct_a9d1286e|eval_acct_e8f1a5f0,3,19|15|14,ZONE_BBS_029,0.37,9557.21,successful,identity_theft,synthetic_identity,11917.42,North 24 Parganas,2026-09-06T02:34:01Z
+EVAL_CASE_000013,True,eval_acct_680a6711|eval_acct_a9d1286e|eval_acct_967d0550,3,17|15|13,ZONE_EVAL_03,2.92,8331.45,partial,digital_payment_fraud,UPI_collect_scam,28787.55,Howrah,2026-09-17T12:00:31Z
+EVAL_CASE_000014,True,eval_acct_dcb903ef,1,16,ZONE_BBS_025,0.85,37499.91,partial,investment_fraud,crypto_scam,47573.08,Howrah,2026-09-27T23:27:03Z
+EVAL_CASE_000015,True,eval_acct_7ac77977,1,19,ZONE_BBS_036,0.5,912.14,partial,identity_theft,account_takeover,1000.0,Jajpur,2026-09-03T15:45:47Z
+EVAL_CASE_000016,True,eval_acct_956194d9|eval_acct_c6183efc|eval_acct_5c9568df,3,20|20|16,ZONE_KOL_013,1.0,135968.92,blocked,internet_banking_fraud,credential_theft,159212.09,Khordha,2026-09-29T04:36:11Z
+EVAL_CASE_000017,True,eval_acct_3b297505|eval_acct_fe7307ca|eval_acct_c6183efc,3,17|19|20,ZONE_EVAL_01,1.7,15141.7,successful,digital_payment_fraud,QR_code_scam,19401.44,Balasore,2026-09-04T21:18:57Z
+EVAL_CASE_000018,True,eval_acct_5d762473|eval_acct_41f8ceb4|eval_acct_6f1200a6,3,17|19|13,ZONE_BBS_025,0.32,609.93,successful,phishing,phishing_sms,1980.26,Jajpur,2026-09-07T20:07:22Z
+EVAL_CASE_000019,True,eval_acct_3b297505,1,17,ZONE_KOL_013,2.43,20242.93,successful,credit_debit_card_fraud,skimming,11273.79,North 24 Parganas,2026-09-04T02:22:29Z
+EVAL_CASE_000020,True,eval_acct_7fb4cc52,1,13,ZONE_BBS_029,0.03,1042166.27,successful,phishing,phishing_voice,626983.2,North 24 Parganas,2026-09-18T07:56:19Z
+EVAL_CASE_000021,True,eval_acct_c6183efc|eval_acct_a0a518a9|eval_acct_86b79a15,3,20|16|16,ZONE_BBS_029,1.58,9907.72,partial,identity_theft,synthetic_identity,13220.13,Jajpur,2026-09-18T14:40:14Z
+EVAL_CASE_000022,True,eval_acct_7fb4cc52|eval_acct_fe7307ca|eval_acct_fbab7203,3,13|19|13,ZONE_BBS_029,0.93,2432.4,partial,digital_payment_fraud,UPI_collect_scam,2832.33,Kolkata,2026-09-14T21:21:01Z
+EVAL_CASE_000023,True,eval_acct_7fb4cc52,1,13,ZONE_BBS_028,2.12,22563.85,partial,phishing,phishing_social_media,14554.1,Khordha,2026-09-20T18:31:25Z
+EVAL_CASE_000024,True,eval_acct_19595545,1,19,ZONE_BBS_029,2.12,24841.22,partial,phishing,phishing_social_media,29761.89,Cuttack,2026-09-28T12:01:56Z
+EVAL_CASE_000025,True,eval_acct_a9d1286e|eval_acct_5d762473|eval_acct_3b297505,3,15|17|17,ZONE_EVAL_03,1.95,2355.59,successful,phishing,phishing_voice,8050.78,Kolkata,2026-09-27T22:25:16Z
+EVAL_CASE_000026,True,eval_acct_cc3b86f1|eval_acct_6ca17743|eval_acct_5d762473,3,18|19|17,ZONE_BBS_036,2.38,6603.04,partial,internet_banking_fraud,credential_theft,8235.32,Jajpur,2026-09-22T13:52:00Z
+EVAL_CASE_000027,True,eval_acct_19595545|eval_acct_c6183efc|eval_acct_e8f1a5f0,3,19|20|14,ZONE_BBS_029,0.82,22807.72,partial,identity_theft,synthetic_identity,83733.82,Balasore,2026-09-27T03:12:14Z
+EVAL_CASE_000028,True,eval_acct_fe7307ca|eval_acct_6f1200a6|eval_acct_86b79a15,3,19|13|16,ZONE_BBS_025,1.03,40450.01,successful,investment_fraud,ponzi_scheme,53306.52,South 24 Parganas,2026-09-18T12:59:01Z
+EVAL_CASE_000029,True,eval_acct_fbab7203|eval_acct_86b79a15|eval_acct_5c9568df,3,13|16|16,ZONE_KOL_013,1.58,15387.58,successful,internet_banking_fraud,credential_theft,17896.57,Cuttack,2026-09-21T15:14:13Z
+EVAL_CASE_000030,True,eval_acct_956194d9|eval_acct_3ae7652a,2,20|13,ZONE_BBS_029,0.5,6499.65,partial,digital_payment_fraud,fake_UPI_app,16485.61,Balasore,2026-09-22T21:43:14Z
+EVAL_CASE_000031,True,eval_acct_a0a518a9|eval_acct_41f8ceb4|eval_acct_cc3b86f1,3,16|19|18,ZONE_BBS_028,2.85,15695.75,successful,digital_payment_fraud,fake_UPI_app,21812.97,Balasore,2026-09-16T18:59:08Z
+EVAL_CASE_000032,True,eval_acct_7ac77977,1,19,ZONE_BBS_031,1.17,8734.48,partial,digital_payment_fraud,UPI_collect_scam,10266.06,South 24 Parganas,2026-09-17T00:54:25Z
+EVAL_CASE_000033,True,eval_acct_680a6711|eval_acct_0a720ea5|eval_acct_dcb903ef,3,17|18|16,ZONE_BBS_026,1.32,4987.01,partial,identity_theft,SIM_swap,17797.88,Jajpur,2026-09-23T00:39:44Z
+EVAL_CASE_000034,True,eval_acct_a445bbe6|eval_acct_a9d1286e|eval_acct_1e68e14e,3,20|15|14,ZONE_BBS_025,2.58,18195.46,successful,phishing,phishing_sms,21535.77,Balasore,2026-09-11T07:24:14Z
+EVAL_CASE_000035,True,eval_acct_5c9568df|eval_acct_8e404f13|eval_acct_b6c49db6,3,16|15|18,ZONE_EVAL_02,0.5,103370.38,partial,identity_theft,account_takeover,122981.5,Balasore,2026-09-25T21:30:40Z
+EVAL_CASE_000036,True,eval_acct_dcb903ef|eval_acct_19595545,2,16|19,ZONE_EVAL_04,2.07,1731.93,successful,investment_fraud,fake_investment_app,3958.32,Howrah,2026-09-10T02:03:46Z
+EVAL_CASE_000037,True,eval_acct_fbab7203,1,13,ZONE_BBS_031,2.83,52742.79,partial,phishing,phishing_social_media,61208.81,Kolkata,2026-09-03T09:59:18Z
+EVAL_CASE_000038,True,eval_acct_1e68e14e,1,14,ZONE_EVAL_02,1.8,150183.0,successful,phishing,phishing_email,158677.49,Cuttack,2026-09-14T04:41:55Z
+EVAL_CASE_000039,True,eval_acct_6f1200a6|eval_acct_0a720ea5|eval_acct_fe7307ca,3,13|18|19,ZONE_EVAL_01,1.67,1628.0,successful,phishing,phishing_email,5919.65,Khordha,2026-09-26T05:13:51Z
+EVAL_CASE_000040,True,eval_acct_e8f1a5f0,1,14,ZONE_EVAL_02,1.0,19027.77,partial,phishing,phishing_sms,22966.27,Cuttack,2026-09-06T06:41:30Z
+EVAL_CASE_000041,True,eval_acct_a0a518a9,1,16,ZONE_KOL_013,0.17,22294.87,partial,credit_debit_card_fraud,card_cloning,25017.95,North 24 Parganas,2026-09-19T03:10:50Z
+EVAL_CASE_000042,True,eval_acct_5d762473|eval_acct_6f1200a6|eval_acct_6ca17743,3,17|13|19,ZONE_BBS_036,2.73,4005.01,successful,phishing,phishing_email,14605.23,South 24 Parganas,2026-09-25T04:55:40Z
+EVAL_CASE_000043,True,eval_acct_26be0317|eval_acct_19595545|eval_acct_7ac77977,3,20|19|19,ZONE_KOL_013,2.58,2747.67,partial,identity_theft,account_takeover,9684.15,Jajpur,2026-09-02T16:02:38Z
+EVAL_CASE_000044,True,eval_acct_a445bbe6|eval_acct_fbab7203|eval_acct_7fb4cc52,3,20|13|13,ZONE_BBS_028,1.2,1394.02,successful,investment_fraud,fake_investment_app,4916.49,Cuttack,2026-09-13T11:20:26Z
+EVAL_CASE_000045,True,eval_acct_dcb903ef,1,16,ZONE_BBS_025,1.53,880.86,successful,investment_fraud,ponzi_scheme,1016.72,Khordha,2026-09-14T04:48:34Z
+EVAL_CASE_000046,True,eval_acct_a0a518a9|eval_acct_e8f1a5f0|eval_acct_4c64a049,3,16|14|14,ZONE_KOL_022,0.98,30641.73,successful,investment_fraud,DeFi_protocol_scam,38040.09,Balasore,2026-09-08T20:11:10Z
+EVAL_CASE_000047,True,eval_acct_5c9568df,1,16,ZONE_KOL_013,0.43,813.19,successful,credit_debit_card_fraud,card_cloning,1000.0,Jajpur,2026-09-03T07:40:29Z
+EVAL_CASE_000048,True,eval_acct_26be0317|eval_acct_fe7307ca|eval_acct_0a720ea5,3,20|19|18,ZONE_KOL_013,0.1,26391.14,blocked,credit_debit_card_fraud,skimming,34983.35,Cuttack,2026-09-21T04:40:53Z
+EVAL_CASE_000049,True,eval_acct_a0a518a9|eval_acct_7ac77977|eval_acct_8e404f13,3,16|19|15,ZONE_BBS_026,0.22,44556.6,successful,internet_banking_fraud,fake_login_page,59240.38,South 24 Parganas,2026-09-09T23:53:18Z
+EVAL_CASE_000050,True,eval_acct_680a6711,1,17,ZONE_KOL_022,1.42,4558.93,successful,phishing,phishing_social_media,4708.78,Cuttack,2026-09-09T22:19:33Z
+EVAL_CASE_000051,True,eval_acct_680a6711|eval_acct_7fb4cc52,2,17|13,ZONE_EVAL_04,0.35,27538.51,successful,digital_payment_fraud,AI_chatbot_scam,37484.66,North 24 Parganas,2026-09-22T13:23:19Z
+EVAL_CASE_000052,True,eval_acct_e8f1a5f0,1,14,ZONE_BBS_036,2.3,38190.87,partial,credit_debit_card_fraud,card_cloning,45687.87,North 24 Parganas,2026-09-01T00:13:24Z
+EVAL_CASE_000053,True,eval_acct_dcb903ef,1,16,ZONE_EVAL_02,1.47,43049.52,partial,digital_payment_fraud,UPI_request_scam,45755.33,North 24 Parganas,2026-09-03T00:44:31Z
+EVAL_CASE_000054,True,eval_acct_b6c49db6,1,18,ZONE_EVAL_04,1.15,9394.45,partial,digital_payment_fraud,UPI_request_scam,10118.62,Balasore,2026-09-03T07:34:36Z
+EVAL_CASE_000055,True,eval_acct_680a6711,1,17,ZONE_KOL_022,0.98,27492.84,partial,investment_fraud,ponzi_scheme,28435.89,Howrah,2026-09-11T18:39:39Z
+EVAL_CASE_000056,True,eval_acct_86b79a15,1,16,ZONE_BBS_031,2.97,21467.11,partial,investment_fraud,ponzi_scheme,23464.24,Kolkata,2026-09-11T13:35:04Z
+EVAL_CASE_000057,True,eval_acct_86b79a15,1,16,ZONE_BBS_031,1.38,5459.98,partial,phishing,phishing_voice,6311.49,Khordha,2026-09-23T21:42:22Z
+EVAL_CASE_000058,True,eval_acct_6f1200a6,1,13,ZONE_EVAL_02,1.42,7430.64,partial,internet_banking_fraud,credential_theft,9094.97,Kolkata,2026-09-27T12:40:15Z
+EVAL_CASE_000059,True,eval_acct_5d762473|eval_acct_dcb903ef,2,17|16,ZONE_BBS_031,2.75,34306.32,blocked,investment_fraud,NFT_rug_pull,41943.54,South 24 Parganas,2026-09-02T22:19:02Z
+EVAL_CASE_000060,True,eval_acct_c6183efc,1,20,ZONE_EVAL_03,1.48,15013.71,blocked,internet_banking_fraud,session_hijacking,8934.99,South 24 Parganas,2026-09-10T08:17:14Z
+EVAL_CASE_000061,True,eval_acct_a445bbe6,1,20,ZONE_BBS_036,2.62,26761.73,successful,digital_payment_fraud,QR_code_scam,32397.39,Balasore,2026-09-28T07:19:34Z
+EVAL_CASE_000062,True,eval_acct_fe7307ca,1,19,ZONE_EVAL_01,0.32,21067.24,partial,investment_fraud,fake_investment_app,20396.67,Kolkata,2026-09-19T19:41:15Z
+EVAL_CASE_000063,True,eval_acct_e8f1a5f0,1,14,ZONE_KOL_022,0.98,11409.16,successful,investment_fraud,fake_investment_app,13299.45,North 24 Parganas,2026-09-08T02:45:13Z
+EVAL_CASE_000064,True,eval_acct_a0a518a9,1,16,ZONE_EVAL_01,2.65,19635.75,successful,internet_banking_fraud,credential_theft,20930.71,Howrah,2026-09-07T18:34:46Z
+EVAL_CASE_000065,True,eval_acct_7fb4cc52|eval_acct_967d0550,2,13|13,ZONE_EVAL_03,0.32,21619.7,successful,phishing,phishing_social_media,28099.89,Cuttack,2026-09-27T09:53:02Z
+EVAL_CASE_000066,True,eval_acct_7dfa6a9a,1,13,ZONE_EVAL_01,1.4,15615.23,partial,investment_fraud,crypto_scam,19812.43,Cuttack,2026-09-17T04:42:24Z
+EVAL_CASE_000067,True,eval_acct_e8f1a5f0|eval_acct_26be0317,2,14|20,ZONE_BBS_026,1.53,18947.66,partial,phishing,phishing_sms,22884.58,Khordha,2026-09-11T09:04:56Z
+EVAL_CASE_000068,True,eval_acct_cc3b86f1|eval_acct_a9d1286e|eval_acct_19595545,3,18|15|19,ZONE_BBS_029,1.05,36861.35,partial,investment_fraud,ponzi_scheme,44348.74,Khordha,2026-09-03T13:06:47Z
+EVAL_CASE_000069,True,eval_acct_0a720ea5,1,18,ZONE_KOL_013,0.75,13194.77,successful,identity_theft,synthetic_identity,14572.95,Cuttack,2026-09-14T10:28:07Z
+EVAL_CASE_000070,True,eval_acct_e8f1a5f0|eval_acct_cc3b86f1,2,14|18,ZONE_EVAL_02,1.65,18836.35,partial,credit_debit_card_fraud,card_not_present,23857.39,Howrah,2026-09-26T17:35:16Z
+EVAL_CASE_000071,True,eval_acct_6ca17743|eval_acct_7ac77977|eval_acct_5c9568df,3,19|19|16,ZONE_KOL_013,2.57,11750.58,partial,phishing,phishing_social_media,14108.9,Jajpur,2026-09-18T13:54:44Z
+EVAL_CASE_000072,True,eval_acct_6f1200a6,1,13,ZONE_EVAL_02,1.78,27506.82,partial,digital_payment_fraud,UPI_collect_scam,30957.44,Khordha,2026-09-25T03:38:35Z
+EVAL_CASE_000073,True,eval_acct_3b297505|eval_acct_1e68e14e|eval_acct_26be0317,3,17|14|20,ZONE_BBS_036,2.63,13436.63,partial,credit_debit_card_fraud,card_not_present,15594.34,North 24 Parganas,2026-09-23T20:05:43Z
+EVAL_CASE_000074,True,eval_acct_06e7f3a7,1,17,ZONE_BBS_031,0.8,43440.04,partial,phishing,phishing_social_media,46148.39,Jajpur,2026-09-02T18:48:54Z
+EVAL_CASE_000075,True,eval_acct_1e68e14e,1,14,ZONE_BBS_029,0.65,62786.11,partial,digital_payment_fraud,fake_UPI_app,77103.81,North 24 Parganas,2026-09-03T16:40:00Z
+EVAL_CASE_000076,True,eval_acct_8e404f13|eval_acct_7ac77977,2,15|19,ZONE_BBS_029,1.68,2617.18,partial,credit_debit_card_fraud,card_not_present,2974.54,Cuttack,2026-09-17T17:58:34Z
+EVAL_CASE_000077,True,eval_acct_8e404f13|eval_acct_7ac77977|eval_acct_a9d1286e,3,15|19|15,ZONE_KOL_022,2.32,91788.68,partial,identity_theft,synthetic_identity,112249.82,Khordha,2026-09-10T17:52:15Z
+EVAL_CASE_000078,True,eval_acct_1e68e14e|eval_acct_4d7af961,2,14|15,ZONE_BBS_026,2.43,33573.74,partial,digital_payment_fraud,deepfake_voice_UPI,85013.57,Howrah,2026-09-15T08:11:20Z
+EVAL_CASE_000079,True,eval_acct_3ae7652a|eval_acct_3b297505|eval_acct_86b79a15,3,13|17|16,ZONE_BBS_029,0.22,2012.18,successful,internet_banking_fraud,credential_theft,6617.28,Khordha,2026-09-02T07:29:21Z
+EVAL_CASE_000080,True,eval_acct_6ca17743,1,19,ZONE_BBS_025,1.5,358159.16,partial,identity_theft,SIM_swap,410216.43,Kolkata,2026-09-21T02:52:05Z
+EVAL_CASE_000081,True,eval_acct_680a6711,1,17,ZONE_KOL_013,1.52,19874.28,partial,phishing,phishing_voice,24667.35,North 24 Parganas,2026-09-01T19:27:17Z
+EVAL_CASE_000082,True,eval_acct_4c64a049,1,14,ZONE_KOL_022,0.77,28956.17,partial,digital_payment_fraud,QR_code_scam,35984.18,North 24 Parganas,2026-09-01T17:03:02Z
+EVAL_CASE_000083,True,eval_acct_0a720ea5,1,18,ZONE_KOL_013,0.18,133485.76,successful,internet_banking_fraud,session_hijacking,166579.8,Howrah,2026-09-29T13:23:15Z
+EVAL_CASE_000084,True,eval_acct_1e68e14e,1,14,ZONE_EVAL_02,0.1,12877.56,partial,identity_theft,account_takeover,8029.96,Cuttack,2026-09-22T15:38:20Z
+EVAL_CASE_000085,True,eval_acct_7ac77977|eval_acct_26be0317|eval_acct_a9d1286e,3,19|20|15,ZONE_KOL_013,0.87,3630.99,blocked,internet_banking_fraud,credential_theft,4302.6,Khordha,2026-09-29T20:03:24Z
+EVAL_CASE_000086,True,eval_acct_6ca17743|eval_acct_4d7af961|eval_acct_a0a518a9,3,19|15|16,ZONE_KOL_022,1.0,9035.89,successful,digital_payment_fraud,UPI_collect_scam,11862.8,Jajpur,2026-09-11T21:24:49Z
+EVAL_CASE_000087,True,eval_acct_1e68e14e|eval_acct_f273c50d,2,14|20,ZONE_KOL_013,1.27,19021.72,successful,internet_banking_fraud,session_hijacking,22779.35,South 24 Parganas,2026-09-22T18:20:56Z
+EVAL_CASE_000088,True,eval_acct_3ae7652a,1,13,ZONE_BBS_031,0.25,24523.09,successful,credit_debit_card_fraud,card_cloning,30275.2,Balasore,2026-09-05T20:20:34Z
+EVAL_CASE_000089,True,eval_acct_5d762473,1,17,ZONE_BBS_028,2.58,38008.89,successful,internet_banking_fraud,session_hijacking,45365.07,Cuttack,2026-09-15T05:55:29Z
+EVAL_CASE_000090,True,eval_acct_19595545|eval_acct_3b297505|eval_acct_967d0550,3,19|17|13,ZONE_EVAL_03,1.13,44661.31,successful,investment_fraud,fake_investment_app,165305.27,Cuttack,2026-09-20T04:37:21Z
+EVAL_CASE_000091,True,eval_acct_a445bbe6|eval_acct_41f8ceb4|eval_acct_5d762473,3,20|19|17,ZONE_EVAL_02,1.78,5103.59,successful,digital_payment_fraud,UPI_request_scam,6612.25,North 24 Parganas,2026-09-16T10:18:12Z
+EVAL_CASE_000092,True,eval_acct_3ae7652a|eval_acct_a9d1286e,2,13|15,ZONE_EVAL_01,1.3,2900.49,successful,phishing,phishing_social_media,3745.76,North 24 Parganas,2026-09-05T01:09:11Z
+EVAL_CASE_000093,True,eval_acct_86b79a15|eval_acct_5d762473,2,16|17,ZONE_BBS_025,0.27,20981.34,successful,investment_fraud,DeFi_protocol_scam,27341.96,Cuttack,2026-09-22T04:14:08Z
+EVAL_CASE_000094,True,eval_acct_967d0550,1,13,ZONE_EVAL_03,0.1,14978.39,successful,phishing,phishing_email,17521.74,Howrah,2026-09-09T19:40:57Z
+EVAL_CASE_000095,True,eval_acct_4d7af961,1,15,ZONE_BBS_026,1.38,25480.49,successful,digital_payment_fraud,QR_code_scam,16482.87,Balasore,2026-09-26T15:44:21Z
+EVAL_CASE_000096,True,eval_acct_3b297505,1,17,ZONE_KOL_013,0.15,5537.1,successful,internet_banking_fraud,session_hijacking,3068.35,Kolkata,2026-09-11T14:25:20Z
+EVAL_CASE_000097,True,eval_acct_7fb4cc52,1,13,ZONE_BBS_028,1.6,36753.32,partial,identity_theft,SIM_swap,43371.76,North 24 Parganas,2026-09-04T13:15:00Z
+EVAL_CASE_000098,True,eval_acct_7ac77977,1,19,ZONE_EVAL_02,0.52,37643.92,successful,investment_fraud,fake_investment_app,42388.33,South 24 Parganas,2026-09-10T09:47:38Z
+EVAL_CASE_000099,True,eval_acct_3ae7652a|eval_acct_fe7307ca|eval_acct_956194d9,3,13|19|20,ZONE_BBS_036,1.75,3301.82,successful,credit_debit_card_fraud,skimming,12485.61,Kolkata,2026-09-27T06:50:38Z
+EVAL_CASE_000100,True,eval_acct_a445bbe6,1,20,ZONE_EVAL_03,2.32,526386.5,partial,phishing,phishing_social_media,618890.62,Jajpur,2026-09-28T08:02:15Z
+EVAL_CASE_000101,True,eval_acct_a445bbe6,1,20,ZONE_BBS_028,1.83,3760.99,successful,identity_theft,SIM_swap,3868.92,Khordha,2026-09-19T17:12:29Z
+EVAL_CASE_000102,True,eval_acct_7dfa6a9a|eval_acct_e8f1a5f0,2,13|14,ZONE_EVAL_02,1.25,58964.91,successful,identity_theft,synthetic_identity,68246.72,North 24 Parganas,2026-09-02T18:27:50Z
+EVAL_CASE_000103,True,eval_acct_a0a518a9,1,16,ZONE_KOL_013,0.3,7573.31,successful,digital_payment_fraud,QR_code_scam,8528.04,Khordha,2026-09-02T03:29:34Z
+EVAL_CASE_000104,True,eval_acct_fe7307ca|eval_acct_5d762473,2,19|17,ZONE_BBS_025,0.25,4723.1,partial,credit_debit_card_fraud,card_not_present,5939.06,Balasore,2026-09-07T15:16:04Z
+EVAL_CASE_000105,True,eval_acct_680a6711,1,17,ZONE_EVAL_01,1.83,3719.7,partial,internet_banking_fraud,credential_theft,3943.95,Jajpur,2026-09-22T14:48:44Z
+EVAL_CASE_000106,True,eval_acct_a0a518a9,1,16,ZONE_KOL_013,1.17,116459.85,successful,internet_banking_fraud,credential_theft,69125.48,Kolkata,2026-09-25T17:38:58Z
+EVAL_CASE_000107,True,eval_acct_a0a518a9|eval_acct_6ca17743,2,16|19,ZONE_BBS_028,0.98,6231.1,successful,identity_theft,synthetic_identity,8203.23,South 24 Parganas,2026-09-18T04:40:44Z
+EVAL_CASE_000108,True,eval_acct_680a6711,1,17,ZONE_EVAL_01,2.28,14327.13,partial,internet_banking_fraud,session_hijacking,9631.23,Jajpur,2026-09-17T14:29:13Z
+EVAL_CASE_000109,True,eval_acct_4c64a049,1,14,ZONE_KOL_013,2.23,9854.79,partial,internet_banking_fraud,session_hijacking,10692.66,North 24 Parganas,2026-09-11T14:15:17Z
+EVAL_CASE_000110,True,eval_acct_cc3b86f1,1,18,ZONE_BBS_026,1.65,30994.55,successful,digital_payment_fraud,UPI_collect_scam,31566.7,Howrah,2026-09-08T02:52:46Z
+EVAL_CASE_000111,True,eval_acct_3e8dd0e3|eval_acct_6ca17743,2,13|19,ZONE_EVAL_04,2.83,73004.32,successful,investment_fraud,fake_investment_app,83659.02,Khordha,2026-09-19T01:06:24Z
+EVAL_CASE_000112,True,eval_acct_8e404f13,1,15,ZONE_EVAL_02,2.97,23373.87,successful,investment_fraud,fake_investment_app,28766.62,Khordha,2026-09-18T10:15:36Z
+EVAL_CASE_000113,True,eval_acct_8e404f13|eval_acct_7ac77977,2,15|19,ZONE_BBS_031,2.0,44504.89,partial,internet_banking_fraud,credential_theft,96375.35,Howrah,2026-09-10T14:34:24Z
+EVAL_CASE_000114,True,eval_acct_a445bbe6,1,20,ZONE_EVAL_01,0.47,91578.26,blocked,phishing,phishing_voice,109995.37,Howrah,2026-09-11T17:01:03Z
+EVAL_CASE_000115,True,eval_acct_fe7307ca,1,19,ZONE_EVAL_01,0.68,10903.03,blocked,internet_banking_fraud,session_hijacking,10931.74,Balasore,2026-09-06T18:59:40Z
+EVAL_CASE_000116,True,eval_acct_6ca17743,1,19,ZONE_EVAL_04,1.88,23471.62,blocked,phishing,phishing_sms,29336.5,Khordha,2026-09-26T10:54:22Z
+EVAL_CASE_000117,True,eval_acct_8e404f13|eval_acct_f273c50d|eval_acct_86b79a15,3,15|20|16,ZONE_BBS_029,0.82,17174.46,partial,identity_theft,account_takeover,61545.01,Howrah,2026-09-07T15:14:48Z
+EVAL_CASE_000118,True,eval_acct_680a6711,1,17,ZONE_EVAL_01,0.72,40544.77,blocked,phishing,phishing_email,51261.09,Kolkata,2026-09-05T11:33:56Z
+EVAL_CASE_000119,True,eval_acct_a0a518a9,1,16,ZONE_EVAL_04,0.12,21561.26,successful,internet_banking_fraud,session_hijacking,22845.72,Kolkata,2026-09-24T20:47:08Z
+EVAL_CASE_000120,True,eval_acct_e8f1a5f0|eval_acct_06e7f3a7|eval_acct_7dfa6a9a,3,14|17|13,ZONE_EVAL_01,1.5,110793.32,partial,phishing,phishing_voice,152128.84,Cuttack,2026-09-17T16:11:47Z
+EVAL_CASE_000121,False,,0,,,,,,internet_banking_fraud,credential_theft,6806.99,Balasore,2026-09-06T04:53:59Z
+EVAL_CASE_000122,False,,0,,,,,,identity_theft,synthetic_identity,6981.17,Kolkata,2026-09-06T05:20:42Z
+EVAL_CASE_000123,False,,0,,,,,,credit_debit_card_fraud,card_not_present,13215.55,Kolkata,2026-09-10T11:56:04Z
+EVAL_CASE_000124,False,,0,,,,,,credit_debit_card_fraud,card_not_present,7434.95,North 24 Parganas,2026-09-07T02:49:52Z
+EVAL_CASE_000125,False,,0,,,,,,digital_payment_fraud,UPI_collect_scam,2972.99,Howrah,2026-09-08T12:05:36Z
+EVAL_CASE_000126,False,,0,,,,,,credit_debit_card_fraud,skimming,29741.58,North 24 Parganas,2026-09-18T20:34:25Z
+EVAL_CASE_000127,False,,0,,,,,,credit_debit_card_fraud,card_not_present,9352.98,South 24 Parganas,2026-09-18T12:36:32Z
+EVAL_CASE_000128,False,,0,,,,,,investment_fraud,crypto_scam,26378.19,South 24 Parganas,2026-09-13T17:14:48Z
+EVAL_CASE_000129,False,,0,,,,,,internet_banking_fraud,fake_login_page,33694.63,Howrah,2026-09-29T00:51:40Z
+EVAL_CASE_000130,False,,0,,,,,,investment_fraud,fake_investment_app,2414.37,Cuttack,2026-09-09T08:56:37Z
+EVAL_CASE_000131,False,,0,,,,,,credit_debit_card_fraud,card_not_present,17016.21,Balasore,2026-09-22T08:26:43Z
+EVAL_CASE_000132,False,,0,,,,,,internet_banking_fraud,credential_theft,5452.82,Howrah,2026-09-18T05:56:47Z
+EVAL_CASE_000133,False,,0,,,,,,phishing,phishing_email,12370.88,Khordha,2026-09-15T22:20:22Z
+EVAL_CASE_000134,False,,0,,,,,,credit_debit_card_fraud,card_cloning,18462.37,South 24 Parganas,2026-09-04T00:10:02Z
+EVAL_CASE_000135,False,,0,,,,,,identity_theft,account_takeover,4258.19,North 24 Parganas,2026-09-12T23:36:45Z
+EVAL_CASE_000136,False,,0,,,,,,phishing,phishing_sms,3210.71,Jajpur,2026-09-14T00:29:30Z
+EVAL_CASE_000137,False,,0,,,,,,identity_theft,account_takeover,9399.83,Balasore,2026-09-12T07:10:11Z
+EVAL_CASE_000138,False,,0,,,,,,investment_fraud,fake_investment_app,6646.28,South 24 Parganas,2026-09-18T16:13:10Z
+EVAL_CASE_000139,False,,0,,,,,,investment_fraud,crypto_scam,5332.5,Kolkata,2026-09-05T18:55:09Z
+EVAL_CASE_000140,False,,0,,,,,,investment_fraud,ponzi_scheme,13470.32,Kolkata,2026-09-14T02:39:14Z
+EVAL_CASE_000141,False,,0,,,,,,phishing,phishing_voice,7903.86,Khordha,2026-09-11T16:12:25Z
+EVAL_CASE_000142,False,,0,,,,,,identity_theft,synthetic_identity,15857.52,South 24 Parganas,2026-09-21T10:37:53Z
+EVAL_CASE_000143,False,,0,,,,,,digital_payment_fraud,QR_code_scam,18838.38,Jajpur,2026-09-17T05:41:46Z
+EVAL_CASE_000144,False,,0,,,,,,identity_theft,synthetic_identity,4410.49,Howrah,2026-09-24T04:58:58Z
+EVAL_CASE_000145,False,,0,,,,,,investment_fraud,ponzi_scheme,5257.53,South 24 Parganas,2026-09-19T02:47:12Z
+EVAL_CASE_000146,False,,0,,,,,,phishing,phishing_email,13032.78,South 24 Parganas,2026-09-21T10:46:22Z
+EVAL_CASE_000147,False,,0,,,,,,digital_payment_fraud,QR_code_scam,12055.26,Jajpur,2026-09-10T22:13:42Z
+EVAL_CASE_000148,False,,0,,,,,,investment_fraud,fake_investment_app,11172.9,Cuttack,2026-09-04T04:49:15Z
+EVAL_CASE_000149,False,,0,,,,,,credit_debit_card_fraud,skimming,45246.42,Jajpur,2026-09-08T08:16:10Z
+EVAL_CASE_000150,False,,0,,,,,,identity_theft,SIM_swap,48553.39,Cuttack,2026-09-28T21:39:53Z
+EVAL_CASE_000151,False,,0,,,,,,investment_fraud,crypto_scam,1534.93,Howrah,2026-09-06T09:18:21Z
+EVAL_CASE_000152,False,,0,,,,,,credit_debit_card_fraud,card_not_present,9701.88,Kolkata,2026-09-14T14:08:43Z
+EVAL_CASE_000153,False,,0,,,,,,internet_banking_fraud,credential_theft,7188.46,North 24 Parganas,2026-09-12T09:18:47Z
+EVAL_CASE_000154,False,,0,,,,,,credit_debit_card_fraud,card_not_present,3153.57,Kolkata,2026-09-18T22:34:02Z
+EVAL_CASE_000155,False,,0,,,,,,phishing,phishing_sms,1598.17,Balasore,2026-09-15T05:19:31Z
+EVAL_CASE_000156,False,,0,,,,,,investment_fraud,crypto_scam,822.5,North 24 Parganas,2026-09-09T03:29:19Z
+EVAL_CASE_000157,False,,0,,,,,,credit_debit_card_fraud,skimming,6551.36,Balasore,2026-09-28T19:19:46Z
+EVAL_CASE_000158,False,,0,,,,,,digital_payment_fraud,UPI_request_scam,5373.22,Khordha,2026-09-08T22:49:43Z
+EVAL_CASE_000159,False,,0,,,,,,phishing,phishing_sms,11166.81,Balasore,2026-09-22T02:07:19Z
+EVAL_CASE_000160,False,,0,,,,,,identity_theft,account_takeover,6322.47,Howrah,2026-09-21T17:00:02Z
+EVAL_CASE_000161,False,,0,,,,,,digital_payment_fraud,UPI_request_scam,19748.28,North 24 Parganas,2026-09-08T07:19:57Z
+EVAL_CASE_000162,False,,0,,,,,,credit_debit_card_fraud,skimming,29314.72,Balasore,2026-09-07T04:43:00Z
+EVAL_CASE_000163,False,,0,,,,,,identity_theft,synthetic_identity,4010.39,Howrah,2026-09-06T08:55:02Z
+EVAL_CASE_000164,False,,0,,,,,,digital_payment_fraud,fake_UPI_app,4684.62,North 24 Parganas,2026-09-09T12:46:03Z
+EVAL_CASE_000165,False,,0,,,,,,identity_theft,synthetic_identity,35688.1,Kolkata,2026-09-11T12:51:26Z
+EVAL_CASE_000166,False,,0,,,,,,internet_banking_fraud,credential_theft,3354.26,South 24 Parganas,2026-09-21T00:52:58Z
+EVAL_CASE_000167,False,,0,,,,,,identity_theft,account_takeover,54587.94,North 24 Parganas,2026-09-21T14:51:08Z
+EVAL_CASE_000168,False,,0,,,,,,credit_debit_card_fraud,skimming,80605.07,Cuttack,2026-09-02T11:24:42Z
+EVAL_CASE_000169,False,,0,,,,,,identity_theft,account_takeover,5859.65,Cuttack,2026-09-04T22:59:45Z
+EVAL_CASE_000170,False,,0,,,,,,identity_theft,SIM_swap,9551.12,Kolkata,2026-09-05T16:15:39Z
+EVAL_CASE_000171,False,,0,,,,,,identity_theft,account_takeover,13198.72,Khordha,2026-09-24T04:21:49Z
+EVAL_CASE_000172,False,,0,,,,,,internet_banking_fraud,credential_theft,2178.15,Howrah,2026-09-05T12:43:01Z
+EVAL_CASE_000173,False,,0,,,,,,credit_debit_card_fraud,card_not_present,80039.18,South 24 Parganas,2026-09-12T02:23:22Z
+EVAL_CASE_000174,False,,0,,,,,,digital_payment_fraud,UPI_collect_scam,827.66,Jajpur,2026-09-03T16:42:53Z
+EVAL_CASE_000175,False,,0,,,,,,internet_banking_fraud,fake_login_page,8026.76,Jajpur,2026-09-17T17:55:55Z
+EVAL_CASE_000176,False,,0,,,,,,investment_fraud,ponzi_scheme,5709.46,South 24 Parganas,2026-09-09T09:57:24Z
+EVAL_CASE_000177,False,,0,,,,,,investment_fraud,crypto_scam,75684.12,Jajpur,2026-09-26T12:12:12Z
+EVAL_CASE_000178,False,,0,,,,,,phishing,phishing_sms,9295.64,Howrah,2026-09-15T15:03:47Z
+EVAL_CASE_000179,False,,0,,,,,,investment_fraud,crypto_scam,1737.48,Howrah,2026-09-12T21:03:27Z
+EVAL_CASE_000180,False,,0,,,,,,credit_debit_card_fraud,card_not_present,15021.84,Jajpur,2026-09-11T03:50:26Z
+EVAL_CASE_000181,False,,0,,,,,,investment_fraud,fake_investment_app,11836.94,Howrah,2026-09-16T15:21:54Z
+EVAL_CASE_000182,False,,0,,,,,,internet_banking_fraud,credential_theft,34794.25,Khordha,2026-09-19T16:13:09Z
+EVAL_CASE_000183,False,,0,,,,,,phishing,phishing_email,1243.8,Balasore,2026-09-21T03:50:00Z
+EVAL_CASE_000184,False,,0,,,,,,identity_theft,account_takeover,24914.58,Balasore,2026-09-14T21:30:34Z
+EVAL_CASE_000185,False,,0,,,,,,phishing,phishing_voice,27418.61,Cuttack,2026-09-05T12:34:18Z
+EVAL_CASE_000186,False,,0,,,,,,investment_fraud,crypto_scam,4078.54,Khordha,2026-09-20T10:31:31Z
+EVAL_CASE_000187,False,,0,,,,,,internet_banking_fraud,fake_login_page,3025.37,Cuttack,2026-09-19T10:18:33Z
+EVAL_CASE_000188,False,,0,,,,,,internet_banking_fraud,session_hijacking,4092.57,Kolkata,2026-09-08T08:10:46Z
+EVAL_CASE_000189,False,,0,,,,,,identity_theft,account_takeover,27103.64,Khordha,2026-09-24T15:52:29Z
+EVAL_CASE_000190,False,,0,,,,,,identity_theft,synthetic_identity,20241.24,South 24 Parganas,2026-09-27T19:47:48Z
+EVAL_CASE_000191,False,,0,,,,,,investment_fraud,fake_investment_app,4911.96,North 24 Parganas,2026-09-27T09:46:12Z
+EVAL_CASE_000192,False,,0,,,,,,internet_banking_fraud,credential_theft,21907.95,Balasore,2026-09-18T13:33:07Z
+EVAL_CASE_000193,False,,0,,,,,,phishing,phishing_social_media,34093.84,North 24 Parganas,2026-09-21T00:04:44Z
+EVAL_CASE_000194,False,,0,,,,,,investment_fraud,fake_investment_app,5900.3,Cuttack,2026-09-05T12:26:01Z
+EVAL_CASE_000195,False,,0,,,,,,identity_theft,SIM_swap,30319.09,Balasore,2026-09-06T06:40:54Z
+EVAL_CASE_000196,False,,0,,,,,,digital_payment_fraud,QR_code_scam,5282.98,Cuttack,2026-09-02T10:57:22Z
+EVAL_CASE_000197,False,,0,,,,,,internet_banking_fraud,session_hijacking,5558.08,Kolkata,2026-09-29T09:57:38Z
+EVAL_CASE_000198,False,,0,,,,,,credit_debit_card_fraud,card_not_present,7093.11,North 24 Parganas,2026-09-26T20:46:19Z
+EVAL_CASE_000199,False,,0,,,,,,identity_theft,account_takeover,11353.69,Jajpur,2026-09-20T20:54:25Z
+EVAL_CASE_000200,False,,0,,,,,,identity_theft,SIM_swap,848.14,Cuttack,2026-09-27T20:03:19Z
+EVAL_CASE_000201,False,,0,,,,,,phishing,phishing_email,2550.13,Balasore,2026-09-28T11:45:28Z
+EVAL_CASE_000202,False,,0,,,,,,investment_fraud,fake_investment_app,618.44,North 24 Parganas,2026-09-14T16:21:48Z
+EVAL_CASE_000203,False,,0,,,,,,credit_debit_card_fraud,card_cloning,16336.36,Jajpur,2026-09-06T20:57:50Z
+EVAL_CASE_000204,False,,0,,,,,,internet_banking_fraud,credential_theft,32618.36,South 24 Parganas,2026-09-08T20:54:57Z
+EVAL_CASE_000205,False,,0,,,,,,internet_banking_fraud,credential_theft,40373.95,Kolkata,2026-09-08T15:48:54Z
+EVAL_CASE_000206,False,,0,,,,,,phishing,phishing_sms,936.09,Kolkata,2026-09-22T17:26:18Z
+EVAL_CASE_000207,False,,0,,,,,,internet_banking_fraud,session_hijacking,8587.93,Cuttack,2026-09-11T10:14:34Z
+EVAL_CASE_000208,False,,0,,,,,,investment_fraud,crypto_scam,2202.1,Cuttack,2026-09-14T08:10:06Z
+EVAL_CASE_000209,False,,0,,,,,,identity_theft,SIM_swap,1831.26,North 24 Parganas,2026-09-05T16:48:47Z
+EVAL_CASE_000210,False,,0,,,,,,credit_debit_card_fraud,skimming,4311.39,Howrah,2026-09-09T00:05:33Z
+EVAL_CASE_000211,False,,0,,,,,,investment_fraud,fake_investment_app,1936.67,South 24 Parganas,2026-09-04T04:48:28Z
+EVAL_CASE_000212,False,,0,,,,,,investment_fraud,ponzi_scheme,76833.94,Kolkata,2026-09-06T02:22:57Z
+EVAL_CASE_000213,False,,0,,,,,,identity_theft,SIM_swap,1585.41,Kolkata,2026-09-10T09:20:48Z
+EVAL_CASE_000214,False,,0,,,,,,investment_fraud,ponzi_scheme,2711.29,Cuttack,2026-09-04T00:38:51Z
+EVAL_CASE_000215,False,,0,,,,,,investment_fraud,crypto_scam,6638.49,Balasore,2026-09-07T21:34:23Z
+EVAL_CASE_000216,False,,0,,,,,,digital_payment_fraud,QR_code_scam,8519.27,Kolkata,2026-09-13T02:36:45Z
+EVAL_CASE_000217,False,,0,,,,,,credit_debit_card_fraud,skimming,8257.53,Jajpur,2026-09-03T21:57:54Z
+EVAL_CASE_000218,False,,0,,,,,,digital_payment_fraud,UPI_request_scam,2161.37,Jajpur,2026-09-25T07:30:36Z
+EVAL_CASE_000219,False,,0,,,,,,investment_fraud,crypto_scam,10445.92,Jajpur,2026-09-05T13:52:42Z
+EVAL_CASE_000220,False,,0,,,,,,investment_fraud,crypto_scam,10816.98,Kolkata,2026-09-21T21:45:26Z

@@ -1,0 +1,6 @@
+{
+  "name": "NCRP Proactive Cybercrime & Fraud Intelligence Platform",
+  "description": "Proactive GIS risk heatmap, predictive cash withdrawal hotspot modeling, real-time CFCFRMS 1930 fraud mitigation, and cross-agency LEA & Bank intervention command center.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

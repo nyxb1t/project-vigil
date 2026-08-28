@@ -1,0 +1,41 @@
+zone_id,state,district,latitude,longitude,atm_count_bucket,branch_count_bucket,population_bucket,digital_tx_density_bucket,jurisdiction_id
+ZONE_KOL_000,West Bengal,Kolkata,22.6471,88.3432,1_3,1_3,250k_500k,medium,PS_SYNTH_08
+ZONE_KOL_001,West Bengal,Howrah,22.6698,88.5924,3_5,1_3,1m_plus,low,PS_SYNTH_19
+ZONE_KOL_002,West Bengal,North 24 Parganas,22.5375,88.3288,10_20,1_3,50k_100k,low,PS_SYNTH_07
+ZONE_KOL_003,West Bengal,South 24 Parganas,22.8095,88.479,3_5,1_3,1m_plus,medium,PS_SYNTH_18
+ZONE_KOL_004,West Bengal,Hooghly,22.5022,88.4453,10_20,3_5,500k_1m,high,PS_SYNTH_01
+ZONE_KOL_005,West Bengal,Kolkata,22.5031,88.294,3_5,10_plus,250k_500k,high,PS_SYNTH_05
+ZONE_KOL_006,West Bengal,Howrah,22.6089,88.0769,3_5,5_10,50k_100k,low,PS_SYNTH_13
+ZONE_KOL_007,West Bengal,North 24 Parganas,22.3139,88.2796,1_3,5_10,250k_500k,high,PS_SYNTH_02
+ZONE_KOL_008,West Bengal,South 24 Parganas,22.4207,88.411,10_20,1_3,500k_1m,low,PS_SYNTH_18
+ZONE_KOL_009,West Bengal,Hooghly,22.4364,88.1521,5_10,5_10,1m_plus,medium,PS_SYNTH_03
+ZONE_KOL_010,West Bengal,Kolkata,22.7924,88.33,1_3,3_5,250k_500k,low,PS_SYNTH_08
+ZONE_KOL_011,West Bengal,Howrah,22.5827,88.1502,1_3,10_plus,250k_500k,very_high,PS_SYNTH_12
+ZONE_KOL_012,West Bengal,North 24 Parganas,22.4909,88.3805,3_5,5_10,250k_500k,medium,PS_SYNTH_09
+ZONE_KOL_013,West Bengal,South 24 Parganas,22.4,88.4203,1_3,3_5,1m_plus,medium,PS_SYNTH_06
+ZONE_KOL_014,West Bengal,Hooghly,22.4825,88.3201,10_20,10_plus,250k_500k,medium,PS_SYNTH_11
+ZONE_KOL_015,West Bengal,Kolkata,22.4823,88.6417,1_3,3_5,50k_100k,high,PS_SYNTH_13
+ZONE_KOL_016,West Bengal,Howrah,22.5706,88.2052,5_10,1_3,100k_250k,high,PS_SYNTH_07
+ZONE_KOL_017,West Bengal,North 24 Parganas,22.696,88.1808,10_20,10_plus,500k_1m,medium,PS_SYNTH_09
+ZONE_KOL_018,West Bengal,South 24 Parganas,22.6039,88.0699,3_5,3_5,1m_plus,high,PS_SYNTH_19
+ZONE_KOL_019,West Bengal,Hooghly,22.3734,88.3934,10_20,10_plus,250k_500k,medium,PS_SYNTH_05
+ZONE_KOL_020,West Bengal,Kolkata,22.6834,88.3896,20_plus,10_plus,50k_100k,low,PS_SYNTH_04
+ZONE_KOL_021,West Bengal,Howrah,22.5553,88.3187,3_5,3_5,500k_1m,low,PS_SYNTH_13
+ZONE_KOL_022,West Bengal,North 24 Parganas,22.3508,88.2559,10_20,10_plus,1m_plus,high,PS_SYNTH_18
+ZONE_KOL_023,West Bengal,South 24 Parganas,22.5035,88.5225,1_3,1_3,1m_plus,high,PS_SYNTH_11
+ZONE_KOL_024,West Bengal,Hooghly,22.6241,88.0994,1_3,5_10,500k_1m,medium,PS_SYNTH_15
+ZONE_BBS_025,Odisha,Khordha,20.335,85.7783,1_3,5_10,1m_plus,medium,PS_SYNTH_17
+ZONE_BBS_026,Odisha,Cuttack,20.2149,85.8979,1_3,5_10,1m_plus,medium,PS_SYNTH_05
+ZONE_BBS_027,Odisha,Puri,20.4198,85.9363,5_10,3_5,1m_plus,low,PS_SYNTH_20
+ZONE_BBS_028,Odisha,Jajpur,20.1954,85.7874,5_10,10_plus,50k_100k,low,PS_SYNTH_12
+ZONE_BBS_029,Odisha,Balasore,20.3359,85.9416,5_10,3_5,50k_100k,medium,PS_SYNTH_19
+ZONE_BBS_030,Odisha,Khordha,20.2386,85.8022,1_3,1_3,500k_1m,low,PS_SYNTH_18
+ZONE_BBS_031,Odisha,Cuttack,20.1633,85.681,3_5,3_5,500k_1m,medium,PS_SYNTH_09
+ZONE_BBS_032,Odisha,Puri,20.3936,85.9872,20_plus,10_plus,100k_250k,medium,PS_SYNTH_10
+ZONE_BBS_033,Odisha,Jajpur,20.2875,85.9449,10_20,5_10,500k_1m,very_high,PS_SYNTH_04
+ZONE_BBS_034,Odisha,Balasore,20.3395,85.7471,3_5,3_5,50k_100k,high,PS_SYNTH_01
+ZONE_BBS_035,Odisha,Khordha,20.3395,86.0091,20_plus,3_5,1m_plus,medium,PS_SYNTH_01
+ZONE_BBS_036,Odisha,Cuttack,20.2918,86.0123,1_3,1_3,100k_250k,low,PS_SYNTH_02
+ZONE_BBS_037,Odisha,Puri,19.9817,85.9231,5_10,1_3,1m_plus,medium,PS_SYNTH_09
+ZONE_BBS_038,Odisha,Jajpur,20.3065,85.7886,10_20,3_5,1m_plus,medium,PS_SYNTH_19
+ZONE_BBS_039,Odisha,Balasore,20.3071,85.586,20_plus,10_plus,100k_250k,very_high,PS_SYNTH_14

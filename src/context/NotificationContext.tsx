@@ -5,9 +5,10 @@ import { OfficerAlertResponse } from '@/types/vigil';
 
 export interface ToastNotification {
   id: string;
-  type: 'ALERT_DISPATCHED' | 'SMS_SENT' | 'INFO' | 'ERROR';
+  type: 'ALERT_DISPATCHED' | 'SMS_SENT' | 'INFO' | 'ERROR' | 'success' | 'warning';
   title: string;
-  description: string;
+  description?: string;
+  message?: string;
   caseId?: string;
   riskTier?: 'HIGH' | 'MEDIUM' | 'LOW';
   channel?: string;
@@ -18,6 +19,7 @@ export interface ToastNotification {
 interface NotificationContextType {
   toasts: ToastNotification[];
   showToast: (toast: Omit<ToastNotification, 'id' | 'timestamp'>) => void;
+  addToast: (toast: { title: string; message?: string; description?: string; type?: any }) => void;
   showOfficerAlert: (response: OfficerAlertResponse, riskTier: 'HIGH' | 'MEDIUM' | 'LOW') => void;
   removeToast: (id: string) => void;
 }
@@ -37,6 +39,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const newToast: ToastNotification = {
         ...toast,
         id,
+        description: toast.description || toast.message || '',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
         duration: toast.duration || 6500,
       };
@@ -50,6 +53,17 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       }
     },
     [removeToast]
+  );
+
+  const addToast = useCallback(
+    (toast: { title: string; message?: string; description?: string; type?: any }) => {
+      showToast({
+        title: toast.title,
+        description: toast.description || toast.message || '',
+        type: toast.type || 'INFO',
+      });
+    },
+    [showToast]
   );
 
   const showOfficerAlert = useCallback(
@@ -68,7 +82,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
   );
 
   return (
-    <NotificationContext.Provider value={{ toasts, showToast, showOfficerAlert, removeToast }}>
+    <NotificationContext.Provider value={{ toasts, showToast, addToast, showOfficerAlert, removeToast }}>
       {children}
     </NotificationContext.Provider>
   );

@@ -1,0 +1,4 @@
+{
+  "/heatmap/page": "app/heatmap/page.js",
+  "/cases/[id]/page": "app/cases/[id]/page.js"
+}

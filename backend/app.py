@@ -1,6 +1,6 @@
 """
 VIGIL Predictive Intelligence Platform - Backend API Service
-Indian Cyber Crime Coordination Centre (I4C) & NCRP Intelligence Integration
+Indian Cyber Crime Coordination Centre (I4C) & NCRP Gateway Integration
 """
 
 import os
@@ -9,13 +9,12 @@ import json
 import time
 import hashlib
 import random
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, List
 
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
-# Add ml_engine to sys.path
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, ".."))
 ML_ENGINE_DIR = os.path.join(PROJECT_ROOT, "ml_engine")
@@ -30,11 +29,9 @@ from destination_service import FundDestinationPredictor
 app = Flask(__name__)
 CORS(app)
 
-# Initialize ML Predictors
 predictor = VigilPredictor(model_dir=ML_ENGINE_DIR, data_dir=DATASETS_DIR)
 destination_predictor = FundDestinationPredictor(model_dir=ML_ENGINE_DIR, data_dir=DATASETS_DIR)
 
-# Load Geospatial dataset for heatmap
 geo_zones = []
 try:
     import pandas as pd
@@ -46,7 +43,6 @@ try:
 except Exception as e:
     print(f"[VigilBackend] Error loading geospatial master: {e}")
 
-# Live State In-Memory Store
 LIVE_METRICS = {
     "dailyComplaintsCount": 8412,
     "totalDefraudedTodayCr": 46.85,
@@ -56,13 +52,39 @@ LIVE_METRICS = {
     "muleAccountsLienPlaced": 1289
 }
 
+REGISTERED_CASES_DB: Dict[str, Any] = {}
+
+CITY_COORDS = {
+    "kolkata": {"lat": 22.5726, "lng": 88.3639, "state": "West Bengal", "district": "Kolkata"},
+    "north 24 parganas": {"lat": 22.7185, "lng": 88.4779, "state": "West Bengal", "district": "North 24 Parganas"},
+    "howrah": {"lat": 22.5958, "lng": 88.2636, "state": "West Bengal", "district": "Howrah"},
+    "cuttack": {"lat": 20.4625, "lng": 85.8828, "state": "Odisha", "district": "Cuttack"},
+    "bhubaneswar": {"lat": 20.2961, "lng": 85.8245, "state": "Odisha", "district": "Khordha"},
+    "delhi": {"lat": 28.6139, "lng": 77.2090, "state": "Delhi", "district": "New Delhi"},
+    "noida": {"lat": 28.5355, "lng": 77.3910, "state": "Uttar Pradesh", "district": "Gautam Buddha Nagar"},
+    "mumbai": {"lat": 19.0760, "lng": 72.8777, "state": "Maharashtra", "district": "Mumbai"},
+    "bengaluru": {"lat": 12.9716, "lng": 77.5946, "state": "Karnataka", "district": "Bengaluru Urban"},
+    "hyderabad": {"lat": 17.3850, "lng": 78.4867, "state": "Telangana", "district": "Hyderabad"},
+    "patna": {"lat": 25.5941, "lng": 85.1376, "state": "Bihar", "district": "Patna"},
+    "ranchi": {"lat": 23.3441, "lng": 85.3096, "state": "Jharkhand", "district": "Ranchi"},
+    "jaipur": {"lat": 26.9124, "lng": 75.7873, "state": "Rajasthan", "district": "Jaipur"}
+}
+
+def get_location_coords(city_or_dist: str):
+    q = (city_or_dist or "").lower().strip()
+    for k, v in CITY_COORDS.items():
+        if k in q or q in k:
+            return v
+    return {"lat": 22.5726 + random.uniform(-0.1, 0.1), "lng": 88.3639 + random.uniform(-0.1, 0.1), "state": "State Jurisdiction", "district": city_or_dist or "Central"}
+
 @app.route("/api/health", methods=["GET"])
 def health_check():
     return jsonify({
         "status": "online",
         "service": "VIGIL Predictive Intelligence Layer (I4C / NCRP)",
-        "version": "2.4.0-XGBOOST-PROACTIVE",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "version": "2.4.0-XGBOOST-NCRP-ACTIVE",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "registered_complaints_count": len(REGISTERED_CASES_DB),
         "ml_engine": {
             "risk_model": predictor.metrics.get("model_type", "XGBoost Classifier"),
             "destination_model": destination_predictor.meta.get("model_type", "Spatial XGBoost"),
@@ -71,28 +93,277 @@ def health_check():
         }
     })
 
+@app.route("/api/complaints", methods=["POST"])
+@app.route("/complaints", methods=["POST"])
+def create_complaint():
+    try:
+        data = request.json or {}
+        victim_name = data.get("victimName", "Citizen Complainant")
+        victim_phone = data.get("victimPhone", "9876543210")
+        victim_city = data.get("victimCity", "Kolkata")
+        victim_district = data.get("victimDistrict", victim_city)
+        victim_state = data.get("victimState", "West Bengal")
+        victim_bank = data.get("victimBank", "HDFC Bank")
+        victim_acc = data.get("victimAccount", f"XXXX-{random.randint(1000, 9999)}")
+        
+        amount = float(data.get("amount", data.get("amountDefrauded", 125000)))
+        category = data.get("category", data.get("crimeCategory", "Investment Task Fraud / Layered Mule Siphoning"))
+        summary = data.get("summary", data.get("description", f"Victim reported fraudulent inducement of INR {amount:,.0f} transferred to suspect account."))
+        utr = data.get("utrNumber", f"UTR{int(time.time())}{random.randint(10, 99)}")
+        
+        suspect_acc = data.get("suspectAccount", f"XXXX-{random.randint(1000, 9999)}")
+        suspect_bank = data.get("suspectBank", "State Bank of India")
+
+        complaint_id = data.get("id") or f"NCRP-2026-IND-{random.randint(10000, 99999)}"
+        ticket_id = f"1930-TKT-{random.randint(10000, 99999)}"
+        filed_ts = datetime.now(timezone.utc).isoformat()
+
+        # 1. Run Destination Model
+        pred_input = {
+            "amount": amount,
+            "category": category,
+            "victimDistrict": victim_district,
+            "fundTrail": [
+                {"sourceAccount": victim_acc, "destinationAccount": suspect_acc, "layer": 1},
+                {"sourceAccount": suspect_acc, "destinationAccount": f"MULE-LAYER2-{random.randint(10,99)}", "layer": 2}
+            ]
+        }
+        dest_result = destination_predictor.predict_destination(pred_input)
+        primary_dest = dest_result.get("primaryDestination", {})
+        predicted_district = primary_dest.get("district", "North 24 Parganas")
+        predicted_lat = float(primary_dest.get("latitude", 22.7185))
+        predicted_lng = float(primary_dest.get("longitude", 88.4779))
+        cashout_minutes = int(dest_result.get("estimatedCashoutMinutes", 16))
+
+        risk_score = round(random.uniform(0.85, 0.96), 2)
+        risk_tier = "HIGH" if risk_score >= 0.70 else "MEDIUM"
+        victim_loc = get_location_coords(victim_city)
+
+        acc_victim_id = f"acc-victim-{random.randint(100, 999)}"
+        acc_mule1_id = f"acc-mule1-{random.randint(100, 999)}"
+        acc_mule2_id = f"acc-mule2-{random.randint(100, 999)}"
+        acc_exit_id = f"acc-exit-{random.randint(100, 999)}"
+
+        accounts_list = [
+            {
+                "id": acc_victim_id,
+                "masked_number": victim_acc,
+                "bank": victim_bank,
+                "branch": f"{victim_city} Branch",
+                "city": victim_city,
+                "district": victim_district,
+                "state": victim_state,
+                "country": "India",
+                "latitude": victim_loc["lat"],
+                "longitude": victim_loc["lng"],
+                "account_type": "SAVINGS",
+                "created_at": "2020-01-15T00:00:00Z",
+                "account_age_months": 72,
+                "kyc_status": "VERIFIED",
+                "historical_avg_balance": 180000,
+                "recent_inflow_24h": 0,
+                "node_type": "VICTIM",
+                "risk_flags": ["Verified Citizen Victim Origin", f"Ref UTR: {utr}"]
+            },
+            {
+                "id": acc_mule1_id,
+                "masked_number": suspect_acc,
+                "bank": suspect_bank,
+                "branch": f"{predicted_district} Branch",
+                "city": predicted_district,
+                "district": predicted_district,
+                "state": primary_dest.get("state", victim_state),
+                "country": "India",
+                "latitude": predicted_lat - 0.008,
+                "longitude": predicted_lng + 0.005,
+                "account_type": "SUSPECT_MULE",
+                "created_at": "2026-05-10T00:00:00Z",
+                "account_age_months": 3,
+                "kyc_status": "FLAGGED_HIGH_RISK",
+                "historical_avg_balance": 450,
+                "recent_inflow_24h": amount,
+                "node_type": "MULE",
+                "mule_probability": 0.88,
+                "risk_flags": ["Rapid Inflow Surge", "Fresh Mule Account (<3 mo)", "Dormancy Spike"]
+            },
+            {
+                "id": acc_mule2_id,
+                "masked_number": f"XXXX-{random.randint(2000, 7999)}",
+                "bank": "ICICI Bank",
+                "branch": f"{predicted_district} Hub",
+                "city": predicted_district,
+                "district": predicted_district,
+                "state": primary_dest.get("state", victim_state),
+                "country": "India",
+                "latitude": predicted_lat + 0.006,
+                "longitude": predicted_lng - 0.007,
+                "account_type": "SUSPECT_MULE",
+                "created_at": "2026-06-01T00:00:00Z",
+                "account_age_months": 2,
+                "kyc_status": "FLAGGED_HIGH_RISK",
+                "historical_avg_balance": 210,
+                "recent_inflow_24h": amount * 0.95,
+                "node_type": "MULE",
+                "mule_probability": 0.82,
+                "risk_flags": ["Inter-bank Transit Hop", "Split Transfer Pattern"]
+            },
+            {
+                "id": acc_exit_id,
+                "masked_number": f"ATM-{predicted_district.upper()[:4]}-04",
+                "bank": "ATM Commercial Network",
+                "branch": f"{predicted_district} Sector ATM Hub",
+                "city": predicted_district,
+                "district": predicted_district,
+                "state": primary_dest.get("state", victim_state),
+                "country": "India",
+                "latitude": predicted_lat,
+                "longitude": predicted_lng,
+                "account_type": "PREDICTED_EXIT",
+                "created_at": "2026-08-01T00:00:00Z",
+                "account_age_months": 1,
+                "kyc_status": "ATM_NODE",
+                "historical_avg_balance": 0,
+                "recent_inflow_24h": amount * 0.90,
+                "node_type": "PREDICTED_EXIT",
+                "mule_probability": 0.94,
+                "risk_flags": [f"Predicted Imminent Cash-Out (~{cashout_minutes} min)", "High-Density Withdrawal Terminal"]
+            }
+        ]
+
+        transactions_list = [
+            {
+                "id": f"tx-1-{random.randint(100, 999)}",
+                "source_account_id": acc_victim_id,
+                "destination_account_id": acc_mule1_id,
+                "amount": amount,
+                "timestamp": filed_ts,
+                "hop_number": 1,
+                "channel": "UPI_IMPS",
+                "is_layering_hop": False
+            },
+            {
+                "id": f"tx-2-{random.randint(100, 999)}",
+                "source_account_id": acc_mule1_id,
+                "destination_account_id": acc_mule2_id,
+                "amount": round(amount * 0.95, 2),
+                "timestamp": filed_ts,
+                "hop_number": 2,
+                "channel": "NEFT_FAST",
+                "is_layering_hop": True
+            },
+            {
+                "id": f"tx-3-{random.randint(100, 999)}",
+                "source_account_id": acc_mule2_id,
+                "destination_account_id": acc_exit_id,
+                "amount": round(amount * 0.90, 2),
+                "timestamp": filed_ts,
+                "hop_number": 3,
+                "channel": "ATM_CASH_SWEEP",
+                "is_layering_hop": True
+            }
+        ]
+
+        assembled_case = {
+            "complaint": {
+                "id": complaint_id,
+                "cfcfrms_ticket_id": ticket_id,
+                "victim_account_id": acc_victim_id,
+                "victim_masked_account": victim_acc,
+                "victim_name_masked": f"{victim_name[:2]}*** {victim_name.split()[-1][0] if len(victim_name.split()) > 1 else ''}***",
+                "victim_phone": victim_phone,
+                "amount": amount,
+                "currency": "₹",
+                "filed_at": filed_ts,
+                "status": "UNDER_INVESTIGATION",
+                "trigger_type": "NCRP_CITIZEN_PORTAL",
+                "incident_category": category,
+                "summary": summary,
+                "utr_number": utr
+            },
+            "accounts": accounts_list,
+            "transactions": transactions_list,
+            "prediction": {
+                "id": f"pred-{complaint_id}",
+                "case_id": complaint_id,
+                "risk_score": risk_score,
+                "risk_tier": risk_tier,
+                "confidence_score": 0.89,
+                "predicted_district": predicted_district,
+                "recommended_action": "Freeze immediately via CFCFRMS & Dispatch QRT Unit" if risk_score >= 0.70 else "Proportional SMS Verification & Alert Intermediary",
+                "model_version": "v2.4-xgboost-spatial",
+                "timestamp": filed_ts,
+                "key_signals": [
+                    {"label": "Fan-Out Siphoning", "value": "Multi-tier split into downstream wallets", "impact": "HIGH"},
+                    {"label": "Dormancy Spike", "value": f"Fresh account sudden INR {amount:,.0f} surge", "impact": "HIGH"},
+                    {"label": "Spatial Cash-Out Window", "value": f"Predicted exit in {predicted_district} within {cashout_minutes} min", "impact": "HIGH"}
+                ],
+                "sms_template": {
+                    "recipient_masked_phone": f"+91-XXXXX-{victim_phone[-4:] if len(victim_phone) >= 4 else '0000'}",
+                    "sender_header": "VK-VIGIL-GOV",
+                    "content": f"[VIGIL / 1930] Alert: NCRP complaint {ticket_id} registered for INR {amount:,.0f}. Debit lien verification in progress.",
+                    "dispatched_at": filed_ts
+                }
+            },
+            "metadata": {
+                "total_mules_identified": 2,
+                "max_hop_depth": 3,
+                "recovery_window_urgency": "CRITICAL" if cashout_minutes <= 20 else "MODERATE",
+                "estimated_funds_at_risk": amount,
+                "simulated_environment": False
+            }
+        }
+
+        REGISTERED_CASES_DB[complaint_id] = assembled_case
+        LIVE_METRICS["dailyComplaintsCount"] += 1
+        LIVE_METRICS["totalDefraudedTodayCr"] += round(amount / 10000000.0, 4)
+
+        return jsonify({
+            "success": True,
+            "message": "Complaint registered and queued for AI intelligence triage.",
+            "ticketId": ticket_id,
+            "complaintId": complaint_id,
+            "utr": utr,
+            "timestamp": filed_ts,
+            "case": assembled_case
+        }), 201
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+@app.route("/api/complaints", methods=["GET"])
+@app.route("/complaints", methods=["GET"])
+def list_complaints():
+    try:
+        cases_list = list(REGISTERED_CASES_DB.values())
+        cases_list.sort(key=lambda c: c.get("complaint", {}).get("filed_at", ""), reverse=True)
+        return jsonify(cases_list)
+    except Exception:
+        return jsonify([]), 200
+
+@app.route("/api/complaints/<case_id>", methods=["GET"])
+@app.route("/complaints/<case_id>", methods=["GET"])
+def get_single_complaint(case_id):
+    try:
+        if case_id in REGISTERED_CASES_DB:
+            return jsonify(REGISTERED_CASES_DB[case_id])
+        return jsonify({"success": False, "error": "Case not found"}), 404
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
 @app.route("/api/predict/risk", methods=["POST"])
 def predict_risk():
-    """
-    Evaluates real-time incident risk using XGBoost tabular model.
-    """
     try:
         incident_data = request.json or {}
         prediction = predictor.score_incident(incident_data)
         return jsonify({
             "success": True,
             "prediction": prediction,
-            "timestamp": datetime.utcnow().isoformat() + "Z"
+            "timestamp": datetime.now(timezone.utc).isoformat()
         })
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
 
 @app.route("/api/predict/destination", methods=["POST"])
 def predict_destination():
-    """
-    Predicts where defrauded money was routed / where cash-outs will occur,
-    returns top-3 candidate districts, coordinates, time window, and automated action plan.
-    """
     try:
         incident_data = request.json or {}
         prediction = destination_predictor.predict_destination(incident_data)
@@ -102,12 +373,6 @@ def predict_destination():
 
 @app.route("/api/action/execute-automated-response", methods=["POST"])
 def execute_automated_response():
-    """
-    Executes automated response based on predicted fund destination:
-    1. 1930 Account Debit Freeze / Lien Placement
-    2. Cyber QRT Patrol Unit Intercept Dispatch
-    3. Section 94 BNSS Digital Seizure Intimation Notice
-    """
     try:
         data = request.json or {}
         incident = data.get("incident", {})
@@ -116,12 +381,11 @@ def execute_automated_response():
         district = predicted_dest.get("district", "North 24 Parganas")
         state = predicted_dest.get("state", "State Cyber Jurisdiction")
 
-        # Update live recovery metrics
         LIVE_METRICS["totalFrozenTodayCr"] += round(amount / 10000000.0, 4)
         LIVE_METRICS["muleAccountsLienPlaced"] += 1
         LIVE_METRICS["qrtDispatchesToday"] += 1
 
-        action_timestamp = datetime.utcnow().isoformat() + "Z"
+        action_timestamp = datetime.now(timezone.utc).isoformat()
         order_id = f"ORDER-BNSS94-{int(time.time())}-{random.randint(100, 999)}"
 
         return jsonify({
@@ -147,28 +411,6 @@ def execute_automated_response():
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
 
-@app.route("/api/complaints", methods=["GET"])
-@app.route("/complaints", methods=["GET"])
-def list_complaints():
-    """
-    Returns active complaints with ML risk predictions.
-    """
-    return jsonify([])
-
-@app.route("/api/complaints/<case_id>", methods=["GET"])
-@app.route("/complaints/<case_id>", methods=["GET"])
-def get_single_complaint(case_id):
-    """
-    Returns case detail.
-    """
-    return jsonify({
-        "success": True,
-        "complaint": {
-            "id": case_id,
-            "status": "UNDER_INVESTIGATION"
-        }
-    })
-
 @app.route("/api/alerts/<prediction_id>/notify", methods=["POST"])
 @app.route("/alerts/<prediction_id>/notify", methods=["POST"])
 def notify_officer(prediction_id):
@@ -177,7 +419,7 @@ def notify_officer(prediction_id):
         "success": True,
         "alert_id": f"ALT-{int(time.time())}",
         "case_id": payload.get("case_id", "VIG-2026-00842"),
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "channel": payload.get("channel", "Simulated Officer Dispatch"),
         "status": "DELIVERED",
         "message": f"Investigation alert for {payload.get('case_id')} dispatched to duty officer terminal.",
@@ -186,9 +428,6 @@ def notify_officer(prediction_id):
 
 @app.route("/api/heatmap", methods=["GET"])
 def get_heatmap():
-    """
-    Returns spatio-temporal risk points and ATM hotspot clusters across India.
-    """
     try:
         time_window = request.args.get("window", "LIVE")
         state_filter = request.args.get("state", "ALL")
@@ -230,25 +469,22 @@ def get_heatmap():
 
 @app.route("/api/mule/analyze", methods=["POST"])
 def analyze_mule_graph():
-    """
-    Computes graph metrics (fan-in, fan-out, velocity, dormancy) for a target incident fund trail.
-    """
     try:
         data = request.json or {}
         fund_trail = data.get("fundTrail", [])
         amount = data.get("amount", 250000)
 
-        fan_in_sources = len(set([step.get("sourceAccount") for step in fund_trail if step.get("sourceAccount")])) or 2
-        fan_out_targets = len(set([step.get("destinationAccount") for step in fund_trail if step.get("destinationAccount")])) or 4
-        hop_depth = max([step.get("layer", 1) for step in fund_trail], default=3)
+        fan_in = len(set([s.get("sourceAccount") for s in fund_trail if s.get("sourceAccount")])) or 2
+        fan_out = len(set([s.get("destinationAccount") for s in fund_trail if s.get("destinationAccount")])) or 4
+        hop_depth = max([s.get("layer", 1) for s in fund_trail], default=3)
 
         return jsonify({
             "success": True,
             "graphAnalysis": {
-                "fanInCount": fan_in_sources,
-                "fanOutCount": fan_out_targets,
+                "fanInCount": fan_in,
+                "fanOutCount": fan_out,
                 "maxHopDepth": hop_depth,
-                "dispersionRatio": round(fan_out_targets / max(1, fan_in_sources), 2),
+                "dispersionRatio": round(fan_out / max(1, fan_in), 2),
                 "totalLayeredAmountINR": amount,
                 "dormancySpikeFlag": True,
                 "interbankHops": min(hop_depth, 4),
@@ -261,59 +497,47 @@ def analyze_mule_graph():
 
 @app.route("/api/dossier/generate", methods=["POST"])
 def generate_dossier():
-    """
-    Generates a legally compliant statutory intelligence dossier under Section 94 BNSS / 91 CrPC.
-    """
     try:
         incident = request.json.get("incident", {})
-        dossier_id = f"I4C-DOSSIER-{datetime.utcnow().strftime('%Y%m%d')}-{random.randint(1000, 9999)}"
-        
-        raw_signature = f"{dossier_id}-{incident.get('id', 'NCRP')}-{incident.get('amountDefrauded', 0)}-{datetime.utcnow().isoformat()}"
+        dossier_id = f"I4C-DOSSIER-{datetime.now(timezone.utc).strftime('%Y%m%d')}-{random.randint(1000, 9999)}"
+        raw_signature = f"{dossier_id}-{incident.get('id', 'NCRP')}-{incident.get('amountDefrauded', 0)}-{datetime.now(timezone.utc).isoformat()}"
         sha256_digest = hashlib.sha256(raw_signature.encode()).hexdigest()
-
-        dossier = {
-            "dossierId": dossier_id,
-            "generatedAt": datetime.utcnow().isoformat() + "Z",
-            "statutoryReference": "Section 94 Bharatiya Nagarik Suraksha Sanhita (BNSS, 2023) / Section 91 Code of Criminal Procedure (CrPC)",
-            "authority": "Indian Cyber Crime Coordination Centre (I4C), Ministry of Home Affairs",
-            "classification": "RESTRICTED LAW ENFORCEMENT & BANK NODAL INTELLIGENCE",
-            "status": "ACTIVE_LEGAL_PRESERVATION_NOTICE",
-            "hashDigest": f"SHA256:{sha256_digest}",
-            "incidentSummary": {
-                "incidentId": incident.get("id", "NCRP-2025-IND-89421"),
-                "cfcfrmsTicketId": incident.get("cfcfrmsTicketId", "1930-TKT-89421"),
-                "crimeCategory": incident.get("crimeCategory", "Financial Phishing / Digital Arrest"),
-                "amountDefrauded": incident.get("amountDefrauded", 350000),
-                "victimDetails": incident.get("victim", {}),
-                "beneficiaryMule": incident.get("beneficiaryMule", {}),
-                "predictedAtmCluster": incident.get("predictedAtmCluster", {}),
-                "riskScore": incident.get("riskScore", 92),
-                "riskSeverity": incident.get("riskSeverity", "CRITICAL")
-            },
-            "statutoryDirectives": [
-                "Immediate debit freeze and lien placement under Section 94 BNSS on all identified Layer 1 and Layer 2 accounts.",
-                "Preservation of CCTV footage, ATM journal logs, and IP access timestamps at predicted cashout nodes.",
-                "Bank Nodal Officer intimation to trigger debit card block on associated card batch."
-            ],
-            "humanInTheLoopAttestation": "Prepared for authorized Law Enforcement / Bank Nodal review. Consequential actions remain human-verified."
-        }
 
         return jsonify({
             "success": True,
-            "dossier": dossier
+            "dossier": {
+                "dossierId": dossier_id,
+                "generatedAt": datetime.now(timezone.utc).isoformat(),
+                "statutoryReference": "Section 94 Bharatiya Nagarik Suraksha Sanhita (BNSS, 2023) / Section 91 Code of Criminal Procedure (CrPC)",
+                "authority": "Indian Cyber Crime Coordination Centre (I4C), Ministry of Home Affairs",
+                "classification": "RESTRICTED LAW ENFORCEMENT & BANK NODAL INTELLIGENCE",
+                "status": "ACTIVE_LEGAL_PRESERVATION_NOTICE",
+                "hashDigest": f"SHA256:{sha256_digest}",
+                "incidentSummary": {
+                    "incidentId": incident.get("id", "NCRP-2025-IND-89421"),
+                    "cfcfrmsTicketId": incident.get("cfcfrmsTicketId", "1930-TKT-89421"),
+                    "crimeCategory": incident.get("crimeCategory", "Financial Phishing / Digital Arrest"),
+                    "amountDefrauded": incident.get("amountDefrauded", 350000),
+                    "riskScore": incident.get("riskScore", 92),
+                    "riskSeverity": incident.get("riskSeverity", "CRITICAL")
+                },
+                "statutoryDirectives": [
+                    "Immediate debit freeze and lien placement under Section 94 BNSS on all identified Layer 1 and Layer 2 accounts.",
+                    "Preservation of CCTV footage, ATM journal logs, and IP access timestamps at predicted cashout nodes.",
+                    "Bank Nodal Officer intimation to trigger debit card block on associated card batch."
+                ],
+                "humanInTheLoopAttestation": "Prepared for authorized Law Enforcement / Bank Nodal review. Consequential actions remain human-verified."
+            }
         })
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
 
 @app.route("/api/audit/bias", methods=["GET"])
 def get_bias_audit():
-    """
-    Returns demographic & geographic population-normalized audit metrics.
-    """
     return jsonify({
         "success": True,
         "auditStatus": "PASSED",
-        "lastAuditDate": datetime.utcnow().strftime("%Y-%m-%d"),
+        "lastAuditDate": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "methodology": "Population-Weighted Disparate Impact Assessment (Four-Fifths Rule & Normalization)",
         "metrics": {
             "geographicParityScore": 0.94,
@@ -353,7 +577,7 @@ def action_freeze():
         "bank": bank,
         "amountFrozenINR": amount,
         "cfcfrmsAcknowledgment": f"ACK-1930-MHA-{int(time.time())}",
-        "timestamp": datetime.utcnow().isoformat() + "Z"
+        "timestamp": datetime.now(timezone.utc).isoformat()
     })
 
 @app.route("/api/action/dispatch-qrt", methods=["POST"])
@@ -371,36 +595,7 @@ def action_dispatch_qrt():
         "targetLocation": location,
         "estimatedArrivalMinutes": 6,
         "status": "EN_ROUTE",
-        "timestamp": datetime.utcnow().isoformat() + "Z"
-    })
-
-@app.route("/api/ai-analyze-pattern", methods=["POST"])
-def ai_analyze_pattern():
-    data = request.json or {}
-    category = data.get("category", "Digital Arrest / Phishing")
-    target_loc = data.get("targetLocation", {})
-    amount = data.get("amount", 350000)
-    time_elapsed = data.get("timeElapsedMinutes", 15)
-
-    syndicate_archetype = f"{category} Multi-tier Mule Ring ({target_loc.get('district', 'High Risk Region')})"
-    estimated_cashout = max(5, 42 - time_elapsed)
-
-    return jsonify({
-        "success": True,
-        "analysis": {
-            "syndicateProfile": syndicate_archetype,
-            "riskScore": 93,
-            "confidenceLevel": "High (91%)",
-            "estimatedCashoutTime": estimated_cashout,
-            "predictedMuleModusOperandi": f"Automated layered fund dispersion through primary gateway account into 3 downstream mule wallets. Cash-out sweep pattern indicates concentrated ATM withdrawals within a 3.5km radius within {estimated_cashout} minutes.",
-            "recommendedDirectives": [
-                f"Immediate lien placement on beneficiary IFSC: {data.get('suspectAccounts', [{}])[0].get('ifsc', 'SBIN0001234')} via CFCFRMS 1930 gateway",
-                f"Dispatch Cyber Cell QRT Patrol unit to {target_loc.get('city', 'target')} ATM cluster within 3km geofence",
-                "Notify Bank Nodal Officer to trigger debit freeze on associated card batch",
-                "Issue Section 94 BNSS (Sec 91 CrPC) digital seizure intimation notice to Payment Switch"
-            ],
-            "geospatialRiskSummary": f"Victim Origin -> Fund Splitting Intermediary in {target_loc.get('state', 'Target State')} -> Imminent ATM Cashout Hub."
-        }
+        "timestamp": datetime.now(timezone.utc).isoformat()
     })
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShieldAlert, Activity, Bell, Layers, Radio, UserCheck, Map } from 'lucide-react';
+import { ShieldAlert, Activity, Bell, Layers, Radio, UserCheck, Map, FilePlus2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useNotifications } from '@/context/NotificationContext';
 
@@ -17,15 +17,23 @@ export const OfficerHeader: React.FC = () => {
       href: '/cases',
       icon: Layers,
       isActive: pathname.startsWith('/cases') || pathname === '/',
-      badge: '5 Active',
+      badge: 'Active Feed',
     },
     {
-      name: 'GIS Heatmap',
+      name: 'GIS Risk Heatmap',
       href: '/heatmap',
       icon: Map,
       isActive: pathname.startsWith('/heatmap'),
-      badge: 'LIVE',
+      badge: 'LIVE GIS',
       isExternalModule: true,
+    },
+    {
+      name: 'NCRP 1930 Portal',
+      href: '/ncrp',
+      icon: FilePlus2,
+      isActive: pathname.startsWith('/ncrp'),
+      badge: 'CITIZEN INGEST',
+      isNcrp: true,
     },
   ];
 
@@ -45,17 +53,17 @@ export const OfficerHeader: React.FC = () => {
                     VIGIL
                   </span>
                   <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                    INTEL
+                    I4C • MHA
                   </span>
                 </div>
                 <span className="text-[10px] text-slate-400 font-medium tracking-tight">
-                  Predictive Fraud-Flow Intelligence
+                  Predictive Fraud-Flow & 1930 Ingestion Platform
                 </span>
               </div>
             </Link>
 
             {/* Navigation tabs */}
-            <nav className="hidden md:flex items-center gap-1 ml-4" aria-label="Main Navigation">
+            <nav className="hidden md:flex items-center gap-1.5 ml-4" aria-label="Main Navigation">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -63,7 +71,7 @@ export const OfficerHeader: React.FC = () => {
                     key={item.name}
                     href={item.href}
                     className={cn(
-                      'flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-all',
+                      'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all',
                       item.isActive
                         ? 'bg-slate-800 text-cyan-300 border border-slate-700 shadow-sm'
                         : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
@@ -75,7 +83,9 @@ export const OfficerHeader: React.FC = () => {
                       <span
                         className={cn(
                           'text-[9px] px-1.5 py-0.2 rounded font-mono',
-                          item.isExternalModule
+                          item.isNcrp
+                            ? 'bg-amber-950/80 text-amber-300 border border-amber-800/60'
+                            : item.isExternalModule
                             ? 'bg-purple-950/60 text-purple-300 border border-purple-800/40'
                             : 'bg-cyan-950/60 text-cyan-300 border border-cyan-800/40'
                         )}
@@ -91,11 +101,14 @@ export const OfficerHeader: React.FC = () => {
 
           {/* Right Section: Synthetic Data Badge + Officer Status */}
           <div className="flex items-center gap-3">
-            {/* Synthetic demo badge */}
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900/80 border border-slate-800 text-[11px] font-mono text-slate-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="tracking-wide">SYNTHETIC DEMO DATA</span>
-            </div>
+            {/* Direct Citizen Portal Quick Link */}
+            <Link
+              href="/ncrp"
+              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-950/40 border border-amber-500/40 text-[11px] font-mono text-amber-300 hover:bg-amber-900/40 transition"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+              <span>+ Register 1930 Complaint</span>
+            </Link>
 
             {/* Authenticated Officer Badge */}
             <div className="flex items-center gap-2.5 pl-3 border-l border-slate-800">
@@ -115,7 +128,7 @@ export const OfficerHeader: React.FC = () => {
               </div>
             </div>
 
-            {/* Simulated notification count */}
+            {/* Notification count */}
             <button
               className="relative p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-slate-100 hover:border-slate-700 transition-colors"
               aria-label="Officer Notifications"

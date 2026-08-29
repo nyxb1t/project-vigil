@@ -1,6 +1,6 @@
 export type RiskTier = 'HIGH' | 'MEDIUM' | 'LOW';
 
-export type TriggerType = 'NCRP_COMPLAINT' | 'BANK_ANOMALY';
+export type TriggerType = 'NCRP_COMPLAINT' | 'BANK_ANOMALY' | 'NCRP_CITIZEN_PORTAL';
 
 export type CaseStatus = 'UNDER_INVESTIGATION' | 'PENDING_REVIEW' | 'ESCALATION_DISPATCHED' | 'RESOLVED';
 
@@ -22,7 +22,7 @@ export interface Account {
   account_type: 'SAVINGS' | 'CURRENT' | 'DIGITAL_WALLET' | 'SUSPECT_MULE' | 'PREDICTED_EXIT';
   created_at: string;
   account_age_months: number;
-  kyc_status: 'VERIFIED' | 'FLAGGED_HIGH_RISK' | 'SYNTHETIC_IDENTITY_SUSPECT';
+  kyc_status: 'VERIFIED' | 'FLAGGED_HIGH_RISK' | 'SYNTHETIC_IDENTITY_SUSPECT' | 'ATM_NODE';
   historical_avg_balance: number;
   recent_inflow_24h: number;
   node_type: FlowNodeType;
@@ -78,6 +78,9 @@ export interface Prediction {
 
 export interface Complaint {
   id: string; // e.g. VIG-2026-00842
+  cfcfrms_ticket_id?: string;
+  victim_phone?: string;
+  utr_number?: string;
   victim_account_id: string;
   victim_masked_account: string;
   victim_name_masked: string;
